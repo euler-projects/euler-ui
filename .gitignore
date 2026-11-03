@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output / caches
+dist/
+dist-ssr/
+*.tsbuildinfo
+.tmp/
+.cache/
+
+# Test coverage
+coverage/
+
+# Env & secrets (never commit tokens; .npmrc uses env-var expansion so it IS tracked)
+.env
+.env.local
+*.local
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
+pnpm-debug.log*

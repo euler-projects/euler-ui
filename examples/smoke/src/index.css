@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@euler/ui-core/theme.css";
+@import "@euler/ui-luma/theme-luma.css";
+
+/* Scan the source-distributed packages for utility classes. */
+@source "../node_modules/@euler/ui-core/src";
+@source "../node_modules/@euler/ui-nova/src";
+@source "../node_modules/@euler/ui-luma/src";
+@source "../node_modules/@euler/console-kit/src";
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Avenir,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

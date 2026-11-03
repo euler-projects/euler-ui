@@ -1,0 +1,73 @@
+{
+  "name": "@euler/console-kit",
+  "version": "0.2.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Euler admin console kit: DataTable, table layout toolkit, ConsoleShell, and the i18n factory. Built on @euler/ui-nova + @euler/ui-core. Source-distributed — compiled by the consuming app's Vite.",
+  "keywords": [
+    "euler",
+    "admin",
+    "console",
+    "datatable",
+    "console-shell",
+    "react",
+    "antd",
+    "i18n",
+    "layout"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/euler-projects/euler-ui.git",
+    "directory": "packages/console-kit"
+  },
+  "homepage": "https://github.com/euler-projects/euler-ui/tree/main/packages/console-kit#readme",
+  "bugs": {
+    "url": "https://github.com/euler-projects/euler-ui/issues"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    "./components": "./src/components/index.ts",
+    "./table": "./src/table/index.ts",
+    "./layout": "./src/layout/index.ts",
+    "./i18n": "./src/i18n/index.ts"
+  },
+  "publishConfig": {
+    "registry": "https://repo.eulerproject.io/repository/euler-npm-registry/",
+    "access": "restricted"
+  },
+  "dependencies": {
+    "@euler/ui-core": "workspace:*",
+    "@euler/ui-nova": "workspace:*"
+  },
+  "devDependencies": {
+    "@ant-design/icons": "^6.2.5",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "antd": "^6.4.4",
+    "i18next": "^26.3.1",
+    "lucide-react": "^0.469.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-i18next": "^17.0.8",
+    "react-router": "^8.0.1",
+    "typescript": "^5.6.2"
+  },
+  "peerDependencies": {
+    "@ant-design/icons": "^6.2.5",
+    "antd": "^6.4.4",
+    "i18next": "^26.0.0",
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-i18next": "^17.0.0",
+    "react-router": "^8.0.1"
+  }
+}

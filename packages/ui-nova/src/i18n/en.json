@@ -1,0 +1,11 @@
+{
+  "common": {
+    "close": "Close",
+    "more": "More"
+  },
+  "shell": {
+    "sidebar_toggle": "Toggle Sidebar",
+    "sidebar_title": "Sidebar",
+    "sidebar_description": "Displays the mobile sidebar."
+  }
+}

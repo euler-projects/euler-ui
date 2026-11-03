@@ -1,0 +1,59 @@
+{
+  "name": "@euler/ui-core",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Style-agnostic core of the Euler design system: cn, createIcon, useIsMobile, base theme tokens and the locale matcher. Shared by @euler/ui-nova and @euler/ui-luma. Source-distributed.",
+  "keywords": [
+    "euler",
+    "design-system",
+    "core",
+    "react",
+    "tailwindcss",
+    "i18n",
+    "utilities"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/euler-projects/euler-ui.git",
+    "directory": "packages/ui-core"
+  },
+  "homepage": "https://github.com/euler-projects/euler-ui/tree/main/packages/ui-core#readme",
+  "bugs": {
+    "url": "https://github.com/euler-projects/euler-ui/issues"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    "./utils": "./src/lib/utils.ts",
+    "./hooks": "./src/hooks/use-mobile.ts",
+    "./icons": "./src/icons/index.ts",
+    "./i18n": "./src/i18n/index.ts",
+    "./theme.css": "./src/styles/theme.css"
+  },
+  "publishConfig": {
+    "registry": "https://repo.eulerproject.io/repository/euler-npm-registry/",
+    "access": "restricted"
+  },
+  "devDependencies": {
+    "@fluent/langneg": "^0.7.0",
+    "@types/react": "^19.2.17",
+    "clsx": "^2.1.1",
+    "react": "^19.2.7",
+    "tailwind-merge": "^3.6.0",
+    "typescript": "^5.6.2"
+  },
+  "peerDependencies": {
+    "@fluent/langneg": "^0.7.0",
+    "clsx": "^2.1.1",
+    "react": "^19.0.0",
+    "tailwind-merge": "^3.6.0"
+  }
+}

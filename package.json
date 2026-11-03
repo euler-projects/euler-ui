@@ -1,0 +1,28 @@
+{
+  "name": "euler-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Euler organization shared frontend UI: @euler/ui (design-system primitives) and @euler/console-kit (admin console shell & business components). Source-distributed.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/euler-projects/euler-ui.git"
+  },
+  "homepage": "https://github.com/euler-projects/euler-ui#readme",
+  "bugs": {
+    "url": "https://github.com/euler-projects/euler-ui/issues"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish",
+    "typecheck": "pnpm -r --parallel run typecheck",
+    "verify": "pnpm -r typecheck && pnpm --filter @euler/smoke build"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0",
+    "typescript": "^5.6.2"
+  }
+}

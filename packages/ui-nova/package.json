@@ -1,0 +1,67 @@
+{
+  "name": "@euler/ui-nova",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Euler design-system primitives in the shadcn base-nova style (admin console; rounded-rect). Button, Sidebar, Breadcrumb, Sheet, DropdownMenu, Card, etc. Built on @euler/ui-core. Source-distributed.",
+  "keywords": [
+    "euler",
+    "design-system",
+    "shadcn",
+    "base-nova",
+    "react",
+    "tailwindcss",
+    "base-ui",
+    "components"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/euler-projects/euler-ui.git",
+    "directory": "packages/ui-nova"
+  },
+  "homepage": "https://github.com/euler-projects/euler-ui/tree/main/packages/ui-nova#readme",
+  "bugs": {
+    "url": "https://github.com/euler-projects/euler-ui/issues"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    "./i18n": "./src/i18n/index.ts",
+    "./*": "./src/ui/*.tsx"
+  },
+  "publishConfig": {
+    "registry": "https://repo.eulerproject.io/repository/euler-npm-registry/",
+    "access": "restricted"
+  },
+  "dependencies": {
+    "@euler/ui-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@base-ui/react": "^1.7.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "class-variance-authority": "^0.7.1",
+    "i18next": "^26.3.1",
+    "lucide-react": "^0.469.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-i18next": "^17.0.8",
+    "typescript": "^5.6.2"
+  },
+  "peerDependencies": {
+    "@base-ui/react": "^1.7.0",
+    "class-variance-authority": "^0.7.1",
+    "i18next": "^26.0.0",
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-i18next": "^17.0.0"
+  }
+}

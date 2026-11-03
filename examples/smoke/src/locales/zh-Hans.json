@@ -1,0 +1,8 @@
+{
+  "nav": {
+    "demo": "演示"
+  },
+  "header": {
+    "logout_error": "退出失败。"
+  }
+}

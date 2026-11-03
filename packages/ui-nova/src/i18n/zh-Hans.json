@@ -1,0 +1,11 @@
+{
+  "common": {
+    "close": "关闭",
+    "more": "更多"
+  },
+  "shell": {
+    "sidebar_toggle": "切换侧边栏",
+    "sidebar_title": "侧边栏",
+    "sidebar_description": "显示移动端侧边栏。"
+  }
+}

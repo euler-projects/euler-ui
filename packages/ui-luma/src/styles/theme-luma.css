@@ -1,0 +1,32 @@
+/*
+ * @euler/ui-luma token extension (Tailwind v4).
+ *
+ * Layered ON TOP of @euler/ui-core/theme.css — import core first, then this:
+ *   @import "tailwindcss";
+ *   @import "tw-animate-css";
+ *   @import "shadcn/tailwind.css";
+ *   @import "@fontsource-variable/inter";   <- the app provides the font package
+ *   @import "@euler/ui-core/theme.css";
+ *   @import "@euler/ui-luma/theme-luma.css";
+ *
+ * base-luma adds the Inter type scale and the chart palette on top of the
+ * shared neutral tokens. The capsule control shape comes from the component
+ * source (e.g. button's `rounded-4xl`), NOT from these tokens.
+ */
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Inter Variable', sans-serif;
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+}
+
+:root {
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+}

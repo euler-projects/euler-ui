@@ -1,0 +1,8 @@
+{
+  "nav": {
+    "demo": "Demo"
+  },
+  "header": {
+    "logout_error": "Logout failed."
+  }
+}
