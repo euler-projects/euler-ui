@@ -96,7 +96,7 @@ Versioning uses [changesets](https://github.com/changesets/changesets); the
 `@euler/smoke` app is ignored.
 
 ```sh
-pnpm changeset          # record what changed (patch/minor/major)
+pnpm changeset          # record what changed (patch only during 0.0.x development)
 pnpm version-packages   # bump versions + changelogs (workspace:* -> real version)
 pnpm verify:release     # packed tarball, multi-bundler, and browser release gate
 pnpm release            # publish after release gate passes; requires explicit authorization

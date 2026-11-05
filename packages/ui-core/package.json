@@ -1,6 +1,6 @@
 {
   "name": "@euler/ui-core",
-  "version": "0.2.0",
+  "version": "0.0.1",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Style-agnostic core of the Euler design system: cn, createIcon, useIsMobile, base theme tokens and the locale matcher. Shared by @euler/ui-nova and @euler/ui-luma. Prebuilt ESM, declarations and automatically loaded CSS.",
@@ -33,7 +33,7 @@
     "build": "node ../../scripts/build-package.mjs ui-core",
     "dev:js": "node ../../scripts/build-package.mjs ui-core --watch",
     "dev:types": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
-    "prepack": "pnpm run build"
+    "prepack": "node ../../scripts/build-package.mjs ui-core --prepack"
   },
   "exports": {
     "./utils": {

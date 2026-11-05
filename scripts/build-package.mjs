@@ -1,7 +1,7 @@
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { readFile, writeFile, mkdir, readdir, copyFile, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, copyFile, rm, stat } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -43,7 +43,7 @@ export async function entriesFor(pkg, gate = false) {
   return entries;
 }
 
-export async function buildPackage(pkg, { gate = false, watch = false } = {}) {
+export async function buildPackage(pkg, { gate = false, watch = false, prepack = false } = {}) {
   if (!packageNames.includes(pkg)) throw new Error(`Unknown package: ${pkg}`);
   const dir = join(root, 'packages', pkg);
   const gateVersion = process.env.EULER_GATE_VERSION ?? '0.0.0-gate.0';
@@ -51,6 +51,11 @@ export async function buildPackage(pkg, { gate = false, watch = false } = {}) {
   const entries = await entriesFor(pkg, gate);
   const output = gate ? join(root, '.tmp/gate', pkg) : dir;
   const dist = join(output, 'dist');
+  if (prepack && !gate && !watch) {
+    const targets = Object.values(manifest.exports).flatMap((v) => (typeof v === 'string' ? [v] : Object.values(v)));
+    const checks = await Promise.all(targets.map((t) => stat(join(dir, t)).then((s) => s.isFile(), () => false)));
+    if (checks.every(Boolean)) return { entries, dist };
+  }
   const styled = pkg !== 'ui-core';
   const styleNames = new Set(Object.keys(entries).filter((name) => name !== 'i18n'));
   const externalPackages = Object.keys({ ...manifest.dependencies, ...manifest.peerDependencies });
@@ -143,8 +148,9 @@ export async function buildPackage(pkg, { gate = false, watch = false } = {}) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const gate = process.argv.includes('--gate');
+  const prepack = process.argv.includes('--prepack');
   const names = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
   for (const pkg of names.length ? names : gate ? packageNames.slice(0, 3) : packageNames) {
-    await buildPackage(pkg, { gate, watch: process.argv.includes('--watch') });
+    await buildPackage(pkg, { gate, watch: process.argv.includes('--watch'), prepack });
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@euler/ui-nova",
-  "version": "0.2.0",
+  "version": "0.0.1",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Euler design-system primitives in the shadcn base-nova style (admin console; rounded-rect). Button, Sidebar, Breadcrumb, Sheet, DropdownMenu, Card, etc. Built on @euler/ui-core. Prebuilt ESM, declarations and automatically loaded CSS.",
@@ -34,7 +34,7 @@
     "build": "node ../../scripts/build-package.mjs ui-nova",
     "dev:js": "node ../../scripts/build-package.mjs ui-nova --watch",
     "dev:types": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
-    "prepack": "pnpm run build"
+    "prepack": "node ../../scripts/build-package.mjs ui-nova --prepack"
   },
   "exports": {
     "./alert-dialog": {

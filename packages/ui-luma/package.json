@@ -1,6 +1,6 @@
 {
   "name": "@euler/ui-luma",
-  "version": "0.2.0",
+  "version": "0.0.1",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Euler design-system primitives in the shadcn base-luma style (consumer-facing; capsule). Alert, Button, Input, InputOTP, Select, Separator. Built on @euler/ui-core. Prebuilt ESM, declarations and automatically loaded CSS.",
@@ -35,7 +35,7 @@
     "build": "node ../../scripts/build-package.mjs ui-luma",
     "dev:js": "node ../../scripts/build-package.mjs ui-luma --watch",
     "dev:types": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
-    "prepack": "pnpm run build"
+    "prepack": "node ../../scripts/build-package.mjs ui-luma --prepack"
   },
   "exports": {
     "./alert": {

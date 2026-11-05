@@ -1,6 +1,6 @@
 {
   "name": "@euler/console-kit",
-  "version": "0.3.0",
+  "version": "0.0.1",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Euler admin console kit: DataTable, table layout toolkit, ConsoleShell, and the i18n factory. Built on @euler/ui-nova + @euler/ui-core. Prebuilt ESM, declarations and automatically loaded CSS.",
@@ -35,7 +35,7 @@
     "build": "node ../../scripts/build-package.mjs console-kit",
     "dev:js": "node ../../scripts/build-package.mjs console-kit --watch",
     "dev:types": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
-    "prepack": "pnpm run build"
+    "prepack": "node ../../scripts/build-package.mjs console-kit --prepack"
   },
   "exports": {
     "./components": {
