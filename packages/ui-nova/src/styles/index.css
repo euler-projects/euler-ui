@@ -1,0 +1,10 @@
+/* Shared entry point for the shadcn CLI and library builds; not compiled by consuming apps. */
+@layer theme, base, components, utilities;
+@layer components.euler.base, components.euler.utilities, components.euler.overrides;
+@import "tailwindcss/theme.css" layer(theme.euler) prefix(euler);
+@import "tailwindcss/utilities.css" layer(components.euler.utilities) prefix(euler) source(none);
+@import "tw-animate-css/prefix";
+@import "shadcn/tailwind.css";
+@import "../../../ui-core/src/styles/tailwind.css";
+@import "../../../ui-core/src/styles/base.css";
+@source "../ui";

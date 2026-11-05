@@ -5,19 +5,19 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "../ui-core/src/styles/theme.css",
+    "css": "src/styles/index.css",
     "baseColor": "neutral",
     "cssVariables": true,
-    "prefix": ""
+    "prefix": "euler"
   },
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
     "components": "@/ui",
-    "utils": "@euler/ui-core/utils",
+    "utils": "@/lib/utils",
     "ui": "@/ui",
     "lib": "@/lib",
-    "hooks": "@euler/ui-core/hooks"
+    "hooks": "@/hooks"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

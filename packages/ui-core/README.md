@@ -5,8 +5,10 @@ shared by both component styles — [`@euler/ui-nova`](../ui-nova/README.md)
 (base-nova, console) and [`@euler/ui-luma`](../ui-luma/README.md) (base-luma,
 consumer) — and is safe to use from any Euler frontend regardless of style.
 
-**Source-distributed**: ships raw `.ts` / `.tsx` / `.css`, compiled by the
-consuming app's Vite. Part of the [`euler-ui`](../../README.md) monorepo.
+Ships compiled ESM, TypeScript declarations, and plain CSS. Consuming apps do
+not compile library sources or configure a custom Vite plugin; see
+[`euler-ui`](../../README.md) for the development workflow. `@euler/ui-core/vite`
+has been removed.
 
 ## Exports
 
@@ -16,10 +18,10 @@ consuming app's Vite. Part of the [`euler-ui`](../../README.md) monorepo.
 | `@euler/ui-core/hooks` | `useIsMobile` |
 | `@euler/ui-core/icons` | `createIcon` factory + `CustomIconProps` / `IconPath` types |
 | `@euler/ui-core/i18n` | `createLocaleMatcher` (BCP 47 negotiation via `@fluent/langneg`, antd-free) |
-| `@euler/ui-core/theme.css` | the base design tokens (Tailwind v4 `@theme` + `:root` + border reset) |
+| `@euler/ui-core/theme.css` | Plain CSS design tokens, loaded automatically by component entry points; contains no global Preflight reset |
 
-No antd, no base-ui, no lucide — the peer footprint is just `react`, `clsx`,
-`tailwind-merge` and `@fluent/langneg`.
+No antd, no Base UI, no Lucide. `react` is a peer dependency; class-merging and
+locale negotiation libraries are installed automatically as direct dependencies.
 
 ## Usage
 
@@ -30,12 +32,11 @@ import { createIcon } from '@euler/ui-core/icons';
 import { createLocaleMatcher } from '@euler/ui-core/i18n';
 ```
 
+Utility entry points do not pull in UI stylesheets. Import `theme.css` explicitly
+only when you need the design tokens without importing any UI components:
+
 ```css
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@euler/ui-core/theme.css";   /* base tokens; a style package may add more */
-@source "../node_modules/@euler/ui-core/src";
+@import "@euler/ui-core/theme.css";
 ```
 
 Style packages (`@euler/ui-nova`, `@euler/ui-luma`) build on these tokens; an

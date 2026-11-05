@@ -1303,7 +1303,7 @@ export function CellShell({
       <span
         role="button"
         aria-label={t('common.copy')}
-        className="table-cell-affordance"
+        className="euler-table-cell-affordance"
         onClick={(e) => void onCopy(e)}
         style={{
           display: 'inline-flex',
@@ -1327,7 +1327,7 @@ export function CellShell({
     <span
       role="button"
       aria-label={t('common.edit')}
-      className="table-cell-affordance"
+      className="euler-table-cell-affordance"
       style={{
         display: 'inline-flex',
         alignItems: 'center',

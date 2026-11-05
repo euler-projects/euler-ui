@@ -8,8 +8,10 @@ Shares the style-agnostic core ([`@euler/ui-core`](../ui-core/README.md)) with
 [`@euler/ui-nova`](../ui-nova/README.md) (the admin-console style). An app picks
 exactly one style package; both draw on the same tokens and utilities.
 
-**Source-distributed**: ships raw `.tsx` / `.ts` / `.css`, compiled by the
-consuming app's Vite. Part of the [`euler-ui`](../../README.md) monorepo.
+Internally authored with shadcn; published as compiled ESM, TypeScript
+declarations, and precompiled CSS. Component entry points automatically load
+styles and font assets without exposing internal Tailwind or Base UI details to
+consumers.
 
 ## Install
 
@@ -21,52 +23,39 @@ consuming app's Vite. Part of the [`euler-ui`](../../README.md) monorepo.
 npm install @euler/ui-luma   # pulls @euler/ui-core automatically
 ```
 
-Peers the app provides: `react`, `react-dom`, `@base-ui/react`,
-`class-variance-authority`, `lucide-react`, `input-otp` (plus core's `clsx`,
-`tailwind-merge`, `@fluent/langneg`).
+`react` and `react-dom` are peer dependencies; Base UI, CVA, icons, and OTP
+implementation dependencies are declared and installed automatically by the
+package.
 
 ## Usage
 
 ```tsx
 import { Button } from '@euler/ui-luma/button';
 import { Input } from '@euler/ui-luma/input';
-import { OTPInput } from '@euler/ui-luma/input-otp';
+import { InputOTP } from '@euler/ui-luma/input-otp';
 import { cn } from '@euler/ui-core/utils';
 ```
 
-## Consumer setup (Tailwind v4 + Vite)
+## Styling & Bundling
 
-base-luma adds the Inter font + chart palette on top of the core tokens, so
-import the core theme first, then the luma extension. The app provides the
-`@fontsource-variable/inter` font package.
-
-```css
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-@import "@euler/ui-core/theme.css";
-@import "@euler/ui-luma/theme-luma.css";
-@source "../node_modules/@euler/ui-core/src";
-@source "../node_modules/@euler/ui-luma/src";
-```
-
-```ts
-// vite.config.ts
-optimizeDeps: { exclude: ['@euler/ui-core', '@euler/ui-luma'] },
-resolve: { dedupe: ['react', 'react-dom'] },
-```
+Import the components you need — no manual CSS imports, `eulerUI()`, source
+scanning, or library-specific bundler setup required. Self-hosted Inter Variable
+`.woff2` font subsets and their license ship with the package, scoped to Luma
+components (`.euler-luma`) and overridable via `--euler-luma-font-family`.
+Public theme tokens remain compatible; `theme-luma.css` and `styles.css` are
+retained as optional public entry points.
 
 ## Maintenance (shadcn CLI)
 
-`components.json` (style `base-luma`, `utils`/`hooks` aliased to
-`@euler/ui-core`) drives `shadcn add` for maintainers; design-time only.
+This package's `components.json` retains the `base-luma` preset, Tailwind setup,
+and source aliases, with `tailwind.css` pointing at `src/styles/index.css`.
+Inspect and merge diffs from the repo root using the pinned CLI without
+overwriting OTP sizing or local font scoping:
 
 ```sh
-cd packages/ui-luma
-npx shadcn add dialog        # writes src/ui/dialog.tsx
-# then rewrite intra-package @/ui/* imports to relative before publishing:
-find src \( -name '*.tsx' -o -name '*.ts' \) -exec sed -i '' -e 's#@/ui/#./#g' {} +
+pnpm exec shadcn add button --cwd packages/ui-luma --dry-run
+pnpm exec shadcn add button --cwd packages/ui-luma --diff
+pnpm verify
 ```
 
 The capsule shape is baked into the `base-luma` component source (not a token),

@@ -291,7 +291,7 @@ const NavMainGroupItem = ({
                             <SidebarMenuButton
                                 isActive={parentActive}
                                 tooltip={item.label}
-                                className="aria-expanded:bg-sidebar-accent aria-expanded:text-sidebar-accent-foreground"
+                                className="euler:aria-expanded:bg-sidebar-accent euler:aria-expanded:text-sidebar-accent-foreground"
                             />
                         }
                     >
@@ -302,7 +302,7 @@ const NavMainGroupItem = ({
                         side="right"
                         align="start"
                         sideOffset={4}
-                        className="min-w-48 rounded-lg"
+                        className="euler:min-w-48 euler:rounded-lg"
                     >
                         <DropdownMenuGroup>
                             <DropdownMenuLabel>{item.label}</DropdownMenuLabel>
@@ -347,7 +347,7 @@ const NavMainGroupItem = ({
                         tooltip={item.label}
                         className={
                             parentActive
-                                ? 'font-medium text-sidebar-accent-foreground'
+                                ? 'euler:font-medium euler:text-sidebar-accent-foreground'
                                 : undefined
                         }
                     />
@@ -356,18 +356,18 @@ const NavMainGroupItem = ({
                 <Icon/>
                 <span>{item.label}</span>
                 <ChevronRightIcon
-                    className="ml-auto transition-transform duration-200 group-aria-expanded/menu-button:rotate-90"
+                    className="euler:ml-auto euler:transition-transform euler:duration-200 euler:group-aria-expanded/menu-button:rotate-90"
                 />
             </CollapsibleTrigger>
             <CollapsibleContent>
-                <SidebarMenuSub className="mr-0 pr-0">
+                <SidebarMenuSub className="euler:mr-0 euler:pr-0">
                     {item.children.map((child) => {
                         const ChildIcon = child.icon;
                         return (
                             <SidebarMenuSubItem key={child.key}>
                                 <SidebarMenuSubButton
                                     isActive={selectedKey === child.key}
-                                    className="h-8 data-active:font-medium"
+                                    className="euler:h-8 euler:data-active:font-medium"
                                     render={<Link to={child.to}/>}
                                 >
                                     <ChildIcon/>
@@ -460,7 +460,7 @@ const NavLocale = ({
                                     <SidebarMenuButton
                                         size="sm"
                                         tooltip={currentLabel}
-                                        className="aria-expanded:bg-muted"
+                                        className="euler:aria-expanded:bg-muted"
                                     />
                                 }
                             >
@@ -468,7 +468,7 @@ const NavLocale = ({
                                 <span>{currentLabel}</span>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent
-                                className="min-w-40 rounded-lg"
+                                className="euler:min-w-40 euler:rounded-lg"
                                 side="top"
                                 align="start"
                                 sideOffset={4}
@@ -532,7 +532,7 @@ const NavUser = ({
                         render={
                             <SidebarMenuButton
                                 size="lg"
-                                className="aria-expanded:bg-muted"
+                                className="euler:aria-expanded:bg-muted"
                             />
                         }
                     >
@@ -542,17 +542,17 @@ const NavUser = ({
                             displayName={displayName}
                             roleLine={roleLine}
                         />
-                        <ChevronsUpDownIcon className="ml-auto size-4"/>
+                        <ChevronsUpDownIcon className="euler:ml-auto euler:size-4"/>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
-                        className="min-w-56 rounded-lg"
+                        className="euler:min-w-56 euler:rounded-lg"
                         side={isMobile ? 'bottom' : 'right'}
                         align="end"
                         sideOffset={4}
                     >
                         <DropdownMenuGroup>
-                            <DropdownMenuLabel className="p-0 font-normal">
-                                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                            <DropdownMenuLabel className="euler:p-0 euler:font-normal">
+                                <div className="euler:flex euler:items-center euler:gap-2 euler:px-1 euler:py-1.5 euler:text-left euler:text-sm">
                                     <UserIdentityTile
                                         loading={loading}
                                         initial={initial}
@@ -601,24 +601,24 @@ const UserIdentityTile = ({
     if (loading) {
         return (
             <>
-                <Skeleton className="size-8 rounded-lg"/>
-                <div className="grid flex-1 gap-1 text-left text-sm leading-tight">
-                    <Skeleton className="h-3.5 w-24"/>
-                    <Skeleton className="h-3 w-16"/>
+                <Skeleton className="euler:size-8 euler:rounded-lg"/>
+                <div className="euler:grid euler:flex-1 euler:gap-1 euler:text-left euler:text-sm euler:leading-tight">
+                    <Skeleton className="euler:h-3.5 euler:w-24"/>
+                    <Skeleton className="euler:h-3 euler:w-16"/>
                 </div>
             </>
         );
     }
     return (
         <>
-            <Avatar className="size-8 rounded-lg after:rounded-lg">
-                <AvatarFallback className="rounded-lg">
-                    {initial || <UserIcon className="size-4"/>}
+            <Avatar className="euler:size-8 euler:rounded-lg euler:after:rounded-lg">
+                <AvatarFallback className="euler:rounded-lg">
+                    {initial || <UserIcon className="euler:size-4"/>}
                 </AvatarFallback>
             </Avatar>
-            <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{displayName}</span>
-                <span className="truncate text-xs">{roleLine}</span>
+            <div className="euler:grid euler:flex-1 euler:text-left euler:text-sm euler:leading-tight">
+                <span className="euler:truncate euler:font-medium">{displayName}</span>
+                <span className="euler:truncate euler:text-xs">{roleLine}</span>
             </div>
         </>
     );
@@ -663,17 +663,17 @@ const AppSidebar = ({
     // paints on the container — with the manual floating-island styling
     // the line ends up floating in the sidebar-tinted gutter and looks
     // like a stray seam next to the rounded content card.
-    <Sidebar collapsible="icon" className="!border-r-0" {...props}>
+    <Sidebar collapsible="icon" className="euler:!border-r-0" {...props}>
         <SidebarHeader>
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" render={<Link to={homeTo}/>}>
-                        <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                        <div className="euler:flex euler:aspect-square euler:size-8 euler:items-center euler:justify-center euler:rounded-lg euler:bg-sidebar-primary euler:text-sidebar-primary-foreground">
                             {brand}
                         </div>
-                        <div className="grid flex-1 text-left text-sm leading-tight">
-                            <span className="truncate font-medium">{siteName}</span>
-                            <span className="truncate text-xs">{siteSubtitle}</span>
+                        <div className="euler:grid euler:flex-1 euler:text-left euler:text-sm euler:leading-tight">
+                            <span className="euler:truncate euler:font-medium">{siteName}</span>
+                            <span className="euler:truncate euler:text-xs">{siteSubtitle}</span>
                         </div>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -681,7 +681,7 @@ const AppSidebar = ({
         </SidebarHeader>
         <SidebarContent>
             <NavMain items={menuItems} selectedKey={selectedKey} openKey={openKey}/>
-            <NavLocale className="mt-auto" locales={locales} setLocale={setLocale}/>
+            <NavLocale className="euler:mt-auto" locales={locales} setLocale={setLocale}/>
         </SidebarContent>
         <SidebarFooter>
             <NavUser currentUser={currentUser} loading={userLoading} onLogout={onLogout}/>
@@ -711,11 +711,11 @@ const AppSidebar = ({
  */
 const InsetHeader = ({trail, scrolled}: {trail: TrailCrumb[]; scrolled: boolean}): ReactElement => (
     <header className={cn(
-        'sticky top-0 z-10 flex h-16 shrink-0 items-center gap-2 border-b bg-background/60 backdrop-blur transition-[width,height,border-color] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12',
-        scrolled ? 'border-border' : 'border-transparent'
+        'euler:sticky euler:top-0 euler:z-10 euler:flex euler:h-16 euler:shrink-0 euler:items-center euler:gap-2 euler:border-b euler:bg-background/60 euler:backdrop-blur euler:transition-[width,height,border-color] euler:ease-linear euler:group-has-data-[collapsible=icon]/sidebar-wrapper:h-12',
+        scrolled ? 'euler:border-border' : 'euler:border-transparent'
     )}>
-        <div className="flex items-center gap-2 px-4">
-            <SidebarTrigger className="-ml-1"/>
+        <div className="euler:flex euler:items-center euler:gap-2 euler:px-4">
+            <SidebarTrigger className="euler:-ml-1"/>
             {/*
               Verbatim with official sidebar-08 (base-nova): the base
               Separator carries `data-vertical:self-stretch`, which with
@@ -727,7 +727,7 @@ const InsetHeader = ({trail, scrolled}: {trail: TrailCrumb[]; scrolled: boolean}
             */}
             <Separator
                 orientation="vertical"
-                className="mr-2 data-vertical:h-4 data-vertical:self-auto"
+                className="euler:mr-2 euler:data-vertical:h-4 euler:data-vertical:self-auto"
             />
             <Breadcrumb>
                 <BreadcrumbList>
@@ -736,7 +736,7 @@ const InsetHeader = ({trail, scrolled}: {trail: TrailCrumb[]; scrolled: boolean}
                             {idx > 0 && (
                                 <BreadcrumbSeparatorSlot leftCrumb={trail[idx - 1]}/>
                             )}
-                            <BreadcrumbItem className={crumb.kind === 'page' ? undefined : 'hidden md:block'}>
+                            <BreadcrumbItem className={crumb.kind === 'page' ? undefined : 'euler:hidden euler:md:block'}>
                                 {crumb.kind === 'page' ? (
                                     <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
                                 ) : crumb.kind === 'link' ? (
@@ -766,16 +766,16 @@ const InsetHeader = ({trail, scrolled}: {trail: TrailCrumb[]; scrolled: boolean}
 const BreadcrumbSeparatorSlot = ({leftCrumb}: {leftCrumb: TrailCrumb}): ReactElement => {
     const {t} = useTranslation();
     if (leftCrumb.kind !== 'parent' || leftCrumb.children.length === 0) {
-        return <BreadcrumbSeparator className="hidden md:block"/>;
+        return <BreadcrumbSeparator className="euler:hidden euler:md:block"/>;
     }
     return (
-        <BreadcrumbSeparator aria-hidden="false" className="hidden md:inline-flex">
+        <BreadcrumbSeparator aria-hidden="false" className="euler:hidden euler:md:inline-flex">
             <DropdownMenu>
                 <DropdownMenuTrigger
-                    className="inline-flex size-5 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-accent aria-expanded:text-accent-foreground"
+                    className="euler:inline-flex euler:size-5 euler:items-center euler:justify-center euler:rounded-sm euler:text-muted-foreground euler:transition-colors euler:hover:bg-accent euler:hover:text-accent-foreground euler:focus-visible:outline-none euler:focus-visible:ring-2 euler:focus-visible:ring-ring euler:aria-expanded:bg-accent euler:aria-expanded:text-accent-foreground"
                     aria-label={t('breadcrumb.expand', {group: leftCrumb.label})}
                 >
-                    <ChevronRightIcon className="size-3.5"/>
+                    <ChevronRightIcon className="euler:size-3.5"/>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" sideOffset={4}>
                     {leftCrumb.children.map((child) => {
@@ -896,7 +896,7 @@ const ConsoleShell = ({
               below is the sole scroll surface) instead of pushing the
               card's bottom edge past the screen.
             */}
-            <SidebarProvider className="h-svh overflow-hidden bg-sidebar">
+            <SidebarProvider className="euler:h-svh euler:overflow-hidden euler:bg-sidebar">
                 <AppSidebar
                     menuItems={menuItems}
                     selectedKey={selectedKey}
@@ -925,7 +925,7 @@ const ConsoleShell = ({
                   to one viewport, the card clips to its rounded
                   outline, and the page container below scrolls.
                 */}
-                <SidebarInset className="min-h-0 min-w-0 overflow-hidden md:m-2 md:ml-0 md:rounded-xl md:shadow-sm">
+                <SidebarInset className="euler:min-h-0 euler:min-w-0 euler:overflow-hidden euler:md:m-2 euler:md:ml-0 euler:md:rounded-xl euler:md:shadow-sm">
                     {/*
                       This container is the page's sole scroll surface
                       (`min-h-0 overflow-y-auto`): long business pages
@@ -954,9 +954,9 @@ const ConsoleShell = ({
                       surface; the sidebar's own scroll surface is
                       covered in ConsoleLayout.css.
                     */}
-                    <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-none">
+                    <div ref={scrollRef} className="euler:flex euler:min-h-0 euler:flex-1 euler:flex-col euler:overflow-y-auto euler:overscroll-none">
                         <InsetHeader trail={trail} scrolled={scrolled}/>
-                        <div className="flex flex-col gap-4 p-4 pt-0">
+                        <div className="euler:flex euler:flex-col euler:gap-4 euler:p-4 euler:pt-0">
                             <ConfigProvider
                                 locale={consoleI18n.getAntdLocale(i18n.language)}
                                 theme={{

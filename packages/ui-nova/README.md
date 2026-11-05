@@ -9,8 +9,10 @@ tokens (`theme.css`) and the locale matcher live in
 [`@euler/ui-core`](../ui-core/README.md), which this package depends on. For the
 consumer-facing capsule style, see [`@euler/ui-luma`](../ui-luma/README.md).
 
-**Source-distributed**: ships raw `.tsx` / `.ts`, compiled by the consuming app's
-Vite. Part of the [`euler-ui`](../../README.md) monorepo.
+Internally authored with shadcn; published as compiled ESM, TypeScript
+declarations, and precompiled CSS that components load automatically. Consuming
+apps do not need Tailwind, source scanning, manual CSS imports, or a custom Vite
+plugin.
 
 ## Install
 
@@ -34,22 +36,18 @@ import { createIcon } from '@euler/ui-core/icons';
 
 Component subpaths map 1:1 to the shadcn file names: `@euler/ui-nova/<component>`.
 
-## Consumer setup (Tailwind v4 + Vite)
+## Styling & Bundling
 
-```css
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@euler/ui-core/theme.css";
-@source "../node_modules/@euler/ui-core/src";
-@source "../node_modules/@euler/ui-nova/src";
-```
+Component entry points automatically import their styles via standard static CSS
+imports. Keep your app's standard React/CSS build pipeline. Customize via
+`variant`, `size`, `className`, `style`, and public CSS custom properties
+without relying on internal `euler:` utility classes. `@euler/ui-nova/styles.css`
+is exported only for optional preloading; normal component usage requires no
+manual CSS import.
 
-```ts
-// vite.config.ts
-optimizeDeps: { exclude: ['@euler/ui-core', '@euler/ui-nova'] },
-resolve: { dedupe: ['react', 'react-dom'] },
-```
+When upgrading from the source-distributed versions, remove `eulerUI()`,
+library-specific `optimizeDeps` exclusions, and `@source` directives pointing at
+`@euler` packages.
 
 ## i18n
 
@@ -60,25 +58,20 @@ instance — `@euler/console-kit`'s `createConsoleI18n` does this automatically.
 
 ## Maintenance (shadcn CLI)
 
-`components.json` (style `base-nova`, `css` pointing at core's `theme.css`,
-`utils`/`hooks` aliased to `@euler/ui-core`) drives `shadcn add` for maintainers.
-It is design-time only — not published, not read by consumers.
+`components.json` retains the `base-nova` preset, points `tailwind.css` at
+`src/styles/index.css`, and resolves CLI aliases to `src/`; it is used only at
+authoring time. Always inspect diffs before adding or updating components to
+preserve i18n strings and `euler:` prefix merging.
+
+Run from the repository root:
 
 ```sh
-cd packages/ui-nova
-npx shadcn add dialog        # writes src/ui/dialog.tsx
+pnpm exec shadcn add button --cwd packages/ui-nova --dry-run
+pnpm exec shadcn add button --cwd packages/ui-nova --diff
+pnpm verify
 ```
 
-Because this package is source-distributed, rewrite the generated intra-package
-`@/ui/*` imports to relative before publishing (`cn`/hooks already target
-`@euler/ui-core` via the aliases, so they need no rewrite):
-
-```sh
-# from packages/ui-nova/src
-find . \( -name '*.tsx' -o -name '*.ts' \) -exec sed -i '' -e 's#@/ui/#./#g' {} +
-```
-
-Then re-run `pnpm typecheck` and the `examples/smoke` build.
+Before publishing, changes must also pass the packed-tarball release gate (`pnpm verify:release`), not just the workspace smoke app.
 
 ### Switching style is not a runtime toggle
 

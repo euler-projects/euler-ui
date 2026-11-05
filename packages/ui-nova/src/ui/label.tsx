@@ -12,7 +12,7 @@ function Label({ className, ...props }: React.ComponentProps<"label">) {
     <label
       data-slot="label"
       className={cn(
-        "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        "euler:flex euler:items-center euler:gap-2 euler:text-sm euler:leading-none euler:font-medium euler:select-none euler:group-data-[disabled=true]:pointer-events-none euler:group-data-[disabled=true]:opacity-50 euler:peer-disabled:cursor-not-allowed euler:peer-disabled:opacity-50",
         className
       )}
       {...props}

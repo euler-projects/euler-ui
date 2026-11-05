@@ -36,8 +36,9 @@
  *      forwarding `data-size` from the render target — so the slot
  *      check would miss NavUser and NavLocale.
  */
-@layer utilities {
-    [data-slot="sidebar"][data-collapsible="icon"] [data-size="lg"] {
+/* Place in the same layer as library utilities to preserve !important cascade precedence. */
+@layer components.euler.utilities {
+    [data-slot="sidebar"][data-collapsible="icon"] [data-size="lg"]:where([class*="euler:"]) {
         padding: 0 !important;
     }
 }
@@ -52,6 +53,8 @@
  * `sidebar-wrapper`: the mobile sidebar renders in a portal Sheet
  * outside the wrapper but keeps the same slot.
  */
-[data-slot="sidebar-content"] {
-    overscroll-behavior: none;
+@layer components.euler.base {
+    [data-slot="sidebar-content"]:where([class*="euler:"]) {
+        overscroll-behavior: none;
+    }
 }

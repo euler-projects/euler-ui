@@ -1,0 +1,63 @@
+/* Scoped base reset: normalizes only elements carrying the private `euler:` prefix (including portals) without global Preflight. */
+@layer components.euler.base {
+  :where([class^="euler:"], [class*=" euler:"]) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--border, currentColor);
+  }
+
+  :where([class^="euler:"], [class*=" euler:"])::before,
+  :where([class^="euler:"], [class*=" euler:"])::after {
+    box-sizing: border-box;
+    border: 0 solid var(--border, currentColor);
+  }
+
+  :where(button, input, textarea, select):where([class^="euler:"], [class*=" euler:"]) {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  /* Set default font-family and line-height only on root library nodes to preserve CSS inheritance (e.g., leading-tight) on child elements. */
+  :where([class^="euler:"], [class*=" euler:"]):not(:where([class^="euler:"], [class*=" euler:"]) *) {
+    font-family: var(--euler-font-family, ui-sans-serif, system-ui, sans-serif);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li):where([class^="euler:"], [class*=" euler:"]) {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    list-style: none;
+  }
+
+  :where(a):where([class^="euler:"], [class*=" euler:"]) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(img, svg):where([class^="euler:"], [class*=" euler:"]) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(input, textarea):where([class^="euler:"], [class*=" euler:"])::placeholder {
+    opacity: 1;
+  }
+
+  :where([class^="euler:"], [class*=" euler:"])[hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+}

@@ -12,7 +12,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
     <fieldset
       data-slot="field-set"
       className={cn(
-        "flex flex-col gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
+        "euler:flex euler:flex-col euler:gap-4 euler:has-[>[data-slot=checkbox-group]]:gap-3 euler:has-[>[data-slot=radio-group]]:gap-3",
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ function FieldLegend({
       data-slot="field-legend"
       data-variant={variant}
       className={cn(
-        "mb-1.5 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base",
+        "euler:mb-1.5 euler:font-medium euler:data-[variant=label]:text-sm euler:data-[variant=legend]:text-base",
         className
       )}
       {...props}
@@ -43,7 +43,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-group"
       className={cn(
-        "group/field-group @container/field-group flex w-full flex-col gap-5 data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4",
+        "euler:group/field-group euler:@container/field-group euler:flex euler:w-full euler:flex-col euler:gap-5 euler:data-[slot=checkbox-group]:gap-3 euler:*:data-[slot=field-group]:gap-4",
         className
       )}
       {...props}
@@ -52,15 +52,15 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const fieldVariants = cva(
-  "group/field flex w-full gap-2 data-[invalid=true]:text-destructive",
+  "euler:group/field euler:flex euler:w-full euler:gap-2 euler:data-[invalid=true]:text-destructive",
   {
     variants: {
       orientation: {
-        vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
+        vertical: "euler:flex-col euler:*:w-full euler:[&>.sr-only]:w-auto euler:[&>[class~='euler:sr-only']]:w-auto",
         horizontal:
-          "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+          "euler:flex-row euler:items-center euler:has-[>[data-slot=field-content]]:items-start euler:*:data-[slot=field-label]:flex-auto euler:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
         responsive:
-          "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+          "euler:flex-col euler:*:w-full euler:@md/field-group:flex-row euler:@md/field-group:items-center euler:@md/field-group:*:w-auto euler:@md/field-group:has-[>[data-slot=field-content]]:items-start euler:@md/field-group:*:data-[slot=field-label]:flex-auto euler:[&>.sr-only]:w-auto euler:[&>[class~='euler:sr-only']]:w-auto euler:@md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
       },
     },
     defaultVariants: {
@@ -90,7 +90,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-content"
       className={cn(
-        "group/field-content flex flex-1 flex-col gap-0.5 leading-snug",
+        "euler:group/field-content euler:flex euler:flex-1 euler:flex-col euler:gap-0.5 euler:leading-snug",
         className
       )}
       {...props}
@@ -106,8 +106,8 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 *:data-[slot=field]:p-2.5 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10",
-        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
+        "euler:group/field-label euler:peer/field-label euler:flex euler:w-fit euler:gap-2 euler:leading-snug euler:group-data-[disabled=true]/field:opacity-50 euler:has-data-checked:border-primary/30 euler:has-data-checked:bg-primary/5 euler:has-[>[data-slot=field]]:rounded-lg euler:has-[>[data-slot=field]]:border euler:has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 euler:has-[>[data-slot=field]]:has-[:focus-visible]:border-ring euler:has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 euler:has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 euler:*:data-[slot=field]:p-2.5 euler:dark:has-data-checked:border-primary/20 euler:dark:has-data-checked:bg-primary/10",
+        "euler:has-[>[data-slot=field]]:w-full euler:has-[>[data-slot=field]]:flex-col",
         className
       )}
       {...props}
@@ -120,7 +120,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-label"
       className={cn(
-        "flex w-fit items-center gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50",
+        "euler:flex euler:w-fit euler:items-center euler:gap-2 euler:text-sm euler:font-medium euler:group-data-[disabled=true]/field:opacity-50",
         className
       )}
       {...props}
@@ -133,9 +133,9 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-description"
       className={cn(
-        "text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
-        "last:mt-0 nth-last-2:-mt-1",
-        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "euler:text-left euler:text-sm euler:leading-normal euler:font-normal euler:text-muted-foreground euler:group-has-data-horizontal/field:text-balance euler:[[data-variant=legend]+&]:-mt-1.5",
+        "euler:last:mt-0 euler:nth-last-2:-mt-1",
+        "euler:[&>a]:underline euler:[&>a]:underline-offset-4 euler:[&>a:hover]:text-primary",
         className
       )}
       {...props}
@@ -155,15 +155,15 @@ function FieldSeparator({
       data-slot="field-separator"
       data-content={!!children}
       className={cn(
-        "relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2",
+        "euler:relative euler:-my-2 euler:h-5 euler:text-sm euler:group-data-[variant=outline]/field-group:-mb-2",
         className
       )}
       {...props}
     >
-      <Separator className="absolute inset-0 top-1/2" />
+      <Separator className="euler:absolute euler:inset-0 euler:top-1/2" />
       {children && (
         <span
-          className="relative mx-auto block w-fit bg-background px-2 text-muted-foreground"
+          className="euler:relative euler:mx-auto euler:block euler:w-fit euler:bg-background euler:px-2 euler:text-muted-foreground"
           data-slot="field-separator-content"
         >
           {children}
@@ -199,7 +199,7 @@ function FieldError({
     }
 
     return (
-      <ul className="ml-4 flex list-disc flex-col gap-1">
+      <ul className="euler:ml-4 euler:flex euler:list-disc euler:flex-col euler:gap-1">
         {uniqueErrors.map(
           (error, index) =>
             error?.message && <li key={index}>{error.message}</li>
@@ -216,7 +216,7 @@ function FieldError({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-sm font-normal text-destructive", className)}
+      className={cn("euler:text-sm euler:font-normal euler:text-destructive", className)}
       {...props}
     >
       {content}

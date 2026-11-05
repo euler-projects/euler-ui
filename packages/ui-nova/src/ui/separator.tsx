@@ -12,7 +12,7 @@ function Separator({
       data-slot="separator"
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch",
+        "euler:shrink-0 euler:bg-border euler:data-horizontal:h-px euler:data-horizontal:w-full euler:data-vertical:w-px euler:data-vertical:self-stretch",
         className
       )}
       {...props}

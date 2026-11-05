@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "../lib/utils"
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
@@ -8,7 +8,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       type={type}
       data-slot="input"
       className={cn(
-        "h-9 w-full min-w-0 rounded-3xl border border-transparent bg-input/50 px-3 py-1 text-base transition-[color,box-shadow,background-color] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        "euler:h-9 euler:w-full euler:min-w-0 euler:rounded-3xl euler:border euler:border-transparent euler:bg-input/50 euler:px-3 euler:py-1 euler:text-base euler:transition-[color,box-shadow,background-color] euler:outline-none euler:file:inline-flex euler:file:h-7 euler:file:border-0 euler:file:bg-transparent euler:file:text-sm euler:file:font-medium euler:file:text-foreground euler:placeholder:text-muted-foreground euler:focus-visible:border-ring euler:focus-visible:ring-3 euler:focus-visible:ring-ring/30 euler:disabled:pointer-events-none euler:disabled:cursor-not-allowed euler:disabled:opacity-50 euler:aria-invalid:border-destructive euler:aria-invalid:ring-3 euler:aria-invalid:ring-destructive/20 euler:md:text-sm euler:dark:aria-invalid:border-destructive/50 euler:dark:aria-invalid:ring-destructive/40",
         className
       )}
       {...props}

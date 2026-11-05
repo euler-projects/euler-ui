@@ -28,7 +28,7 @@ function AlertDialogOverlay({
     <AlertDialogPrimitive.Backdrop
       data-slot="alert-dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "euler:fixed euler:inset-0 euler:isolate euler:z-50 euler:bg-black/10 euler:duration-100 euler:supports-backdrop-filter:backdrop-blur-xs euler:data-open:animate-in euler:data-open:fade-in-0 euler:data-closed:animate-out euler:data-closed:fade-out-0",
         className
       )}
       {...props}
@@ -50,7 +50,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "euler:group/alert-dialog-content euler:fixed euler:top-1/2 euler:left-1/2 euler:z-50 euler:grid euler:w-full euler:-translate-x-1/2 euler:-translate-y-1/2 euler:gap-4 euler:rounded-xl euler:bg-popover euler:p-4 euler:text-popover-foreground euler:ring-1 euler:ring-foreground/10 euler:duration-100 euler:outline-none euler:data-[size=default]:max-w-xs euler:data-[size=sm]:max-w-xs euler:data-[size=default]:sm:max-w-sm euler:data-open:animate-in euler:data-open:fade-in-0 euler:data-open:zoom-in-95 euler:data-closed:animate-out euler:data-closed:fade-out-0 euler:data-closed:zoom-out-95",
           className
         )}
         {...props}
@@ -67,7 +67,7 @@ function AlertDialogHeader({
     <div
       data-slot="alert-dialog-header"
       className={cn(
-        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
+        "euler:grid euler:grid-rows-[auto_1fr] euler:place-items-center euler:gap-1.5 euler:text-center euler:has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] euler:has-data-[slot=alert-dialog-media]:gap-x-4 euler:sm:group-data-[size=default]/alert-dialog-content:place-items-start euler:sm:group-data-[size=default]/alert-dialog-content:text-left euler:sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
         className
       )}
       {...props}
@@ -83,7 +83,7 @@ function AlertDialogFooter({
     <div
       data-slot="alert-dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
+        "euler:-mx-4 euler:-mb-4 euler:flex euler:flex-col-reverse euler:gap-2 euler:rounded-b-xl euler:border-t euler:bg-muted/50 euler:p-4 euler:group-data-[size=sm]/alert-dialog-content:grid euler:group-data-[size=sm]/alert-dialog-content:grid-cols-2 euler:sm:flex-row euler:sm:justify-end",
         className
       )}
       {...props}
@@ -99,7 +99,7 @@ function AlertDialogMedia({
     <div
       data-slot="alert-dialog-media"
       className={cn(
-        "mb-2 inline-flex size-10 items-center justify-center rounded-md bg-muted sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-6",
+        "euler:mb-2 euler:inline-flex euler:size-10 euler:items-center euler:justify-center euler:rounded-md euler:bg-muted euler:sm:group-data-[size=default]/alert-dialog-content:row-span-2 euler:*:[svg:not([class*='size-'])]:size-6",
         className
       )}
       {...props}
@@ -115,7 +115,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "text-base font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+        "euler:text-base euler:font-medium euler:sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
         className
       )}
       {...props}
@@ -131,7 +131,7 @@ function AlertDialogDescription({
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
       className={cn(
-        "text-sm text-balance text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "euler:text-sm euler:text-balance euler:text-muted-foreground euler:md:text-pretty euler:*:[a]:underline euler:*:[a]:underline-offset-3 euler:*:[a]:hover:text-foreground",
         className
       )}
       {...props}

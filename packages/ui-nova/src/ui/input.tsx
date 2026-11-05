@@ -9,7 +9,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       type={type}
       data-slot="input"
       className={cn(
-        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        "euler:h-8 euler:w-full euler:min-w-0 euler:rounded-lg euler:border euler:border-input euler:bg-transparent euler:px-2.5 euler:py-1 euler:text-base euler:transition-colors euler:outline-none euler:file:inline-flex euler:file:h-6 euler:file:border-0 euler:file:bg-transparent euler:file:text-sm euler:file:font-medium euler:file:text-foreground euler:placeholder:text-muted-foreground euler:focus-visible:border-ring euler:focus-visible:ring-3 euler:focus-visible:ring-ring/50 euler:disabled:pointer-events-none euler:disabled:cursor-not-allowed euler:disabled:bg-input/50 euler:disabled:opacity-50 euler:aria-invalid:border-destructive euler:aria-invalid:ring-3 euler:aria-invalid:ring-destructive/20 euler:md:text-sm euler:dark:bg-input/30 euler:dark:disabled:bg-input/80 euler:dark:aria-invalid:border-destructive/50 euler:dark:aria-invalid:ring-destructive/40",
         className
       )}
       {...props}

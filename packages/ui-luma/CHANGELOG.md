@@ -1,5 +1,32 @@
 # @euler/ui-luma
 
+## 0.2.0
+
+### Minor Changes
+
+- Switch to standard compiled ESM, generated TypeScript declarations, and precompiled CSS distribution. Component entry points import their styles automatically, so consumers no longer need Tailwind source scanning, manual CSS imports, or the `eulerUI()` Vite plugin. Internally, the library continues to use the shadcn CLI, Tailwind v4, and Base UI.
+
+  Breaking migration notes: removed `@euler/ui-core/vite` and switched public JavaScript entry points to `dist/`; internal utility classes use the private `euler` prefix while consumers customize via component props, `className`, `style`, and public CSS custom properties. Implementation dependencies are declared by the packages, while shared singleton dependencies (`react`, `react-dom`, `i18next`, `react-i18next`, `react-router`, and `antd` for `@euler/console-kit`) remain `peerDependencies`.
+
+### Patch Changes
+
+- Updated dependencies
+  - @euler/ui-core@0.2.0
+
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies
+  - @euler/ui-core@0.1.2
+
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @euler/ui-core@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes

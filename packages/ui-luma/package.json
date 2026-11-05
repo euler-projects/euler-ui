@@ -1,9 +1,9 @@
 {
   "name": "@euler/ui-luma",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Euler design-system primitives in the shadcn base-luma style (consumer-facing; capsule). Alert, Button, Input, InputOTP, Select, Separator. Built on @euler/ui-core. Source-distributed.",
+  "description": "Euler design-system primitives in the shadcn base-luma style (consumer-facing; capsule). Alert, Button, Input, InputOTP, Select, Separator. Built on @euler/ui-core. Prebuilt ESM, declarations and automatically loaded CSS.",
   "keywords": [
     "euler",
     "design-system",
@@ -28,38 +28,67 @@
     "**/*.css"
   ],
   "files": [
-    "src"
+    "dist"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "node ../../scripts/build-package.mjs ui-luma",
+    "dev:js": "node ../../scripts/build-package.mjs ui-luma --watch",
+    "dev:types": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "prepack": "pnpm run build"
   },
   "exports": {
-    "./theme-luma.css": "./src/styles/theme-luma.css",
-    "./*": "./src/ui/*.tsx"
+    "./alert": {
+      "types": "./dist/types/ui/alert.d.ts",
+      "import": "./dist/alert.js",
+      "default": "./dist/alert.js"
+    },
+    "./button": {
+      "types": "./dist/types/ui/button.d.ts",
+      "import": "./dist/button.js",
+      "default": "./dist/button.js"
+    },
+    "./input-otp": {
+      "types": "./dist/types/ui/input-otp.d.ts",
+      "import": "./dist/input-otp.js",
+      "default": "./dist/input-otp.js"
+    },
+    "./input": {
+      "types": "./dist/types/ui/input.d.ts",
+      "import": "./dist/input.js",
+      "default": "./dist/input.js"
+    },
+    "./select": {
+      "types": "./dist/types/ui/select.d.ts",
+      "import": "./dist/select.js",
+      "default": "./dist/select.js"
+    },
+    "./separator": {
+      "types": "./dist/types/ui/separator.d.ts",
+      "import": "./dist/separator.js",
+      "default": "./dist/separator.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./theme-luma.css": "./dist/theme-luma.css"
   },
   "publishConfig": {
     "registry": "https://repo.eulerproject.io/repository/euler-npm-registry/",
     "access": "restricted"
   },
   "dependencies": {
-    "@euler/ui-core": "workspace:*"
+    "@euler/ui-core": "workspace:*",
+    "@base-ui/react": "^1.7.0",
+    "class-variance-authority": "^0.7.1",
+    "input-otp": "^1.5.0",
+    "lucide-react": "^0.469.0"
   },
   "devDependencies": {
-    "@base-ui/react": "^1.7.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "class-variance-authority": "^0.7.1",
-    "input-otp": "^1.5.0",
-    "lucide-react": "^0.469.0",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "typescript": "^5.6.2"
+    "react-dom": "^19.2.7"
   },
   "peerDependencies": {
-    "@base-ui/react": "^1.7.0",
-    "class-variance-authority": "^0.7.1",
-    "input-otp": "^1.5.0",
-    "lucide-react": "^0.469.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   }

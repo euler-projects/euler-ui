@@ -1,5 +1,41 @@
 # @euler/console-kit
 
+## 0.3.0
+
+### Minor Changes
+
+- Switch to standard compiled ESM, generated TypeScript declarations, and precompiled CSS distribution. Component entry points import their styles automatically, so consumers no longer need Tailwind source scanning, manual CSS imports, or the `eulerUI()` Vite plugin. Internally, the library continues to use the shadcn CLI, Tailwind v4, and Base UI.
+
+  Breaking migration notes: removed `@euler/ui-core/vite` and switched public JavaScript entry points to `dist/`; internal utility classes use the private `euler` prefix while consumers customize via component props, `className`, `style`, and public CSS custom properties. Implementation dependencies are declared by the packages, while shared singleton dependencies (`react`, `react-dom`, `i18next`, `react-i18next`, `react-router`, and `antd` for `@euler/console-kit`) remain `peerDependencies`.
+
+### Patch Changes
+
+- Updated dependencies
+  - @euler/ui-core@0.2.0
+  - @euler/ui-nova@0.2.0
+
+## 0.2.3
+
+### Patch Changes
+
+- Updated dependencies
+  - @euler/ui-core@0.1.2
+  - @euler/ui-nova@0.1.2
+
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies
+  - @euler/ui-core@0.1.1
+  - @euler/ui-nova@0.1.1
+
+## 0.2.1
+
+### Patch Changes
+
+- Fix white screen in consumers' Vite dev servers: import antd locales from the pure-ESM builds (`antd/es/locale/en_US`, `antd/es/locale/zh_CN`) instead of `antd/locale/*`, which are CommonJS shims. When a consumer excludes the source-distributed @euler packages from `optimizeDeps`, deep imports of those CJS shims are not pre-bundled and the browser throws `SyntaxError: ... does not provide an export named 'default'`, aborting the i18n bootstrap. The ESM imports work with or without dep pre-bundling, so consumers no longer need an `optimizeDeps.include` workaround.
+
 ## 0.2.0
 
 ### Minor Changes

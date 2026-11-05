@@ -1,15 +1,15 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "../lib/utils"
 
 const alertVariants = cva(
-  "group/alert relative grid w-full gap-0.5 rounded-2xl border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
+  "euler:group/alert euler:relative euler:grid euler:w-full euler:gap-0.5 euler:rounded-2xl euler:border euler:px-4 euler:py-3 euler:text-left euler:text-sm euler:has-data-[slot=alert-action]:relative euler:has-data-[slot=alert-action]:pr-18 euler:has-[>svg]:grid-cols-[auto_1fr] euler:has-[>svg]:gap-x-2.5 euler:*:[svg]:row-span-2 euler:*:[svg]:translate-y-0.5 euler:*:[svg]:text-current euler:*:[svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-card text-card-foreground",
+        default: "euler:bg-card euler:text-card-foreground",
         destructive:
-          "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current",
+          "euler:bg-card euler:text-destructive euler:*:data-[slot=alert-description]:text-destructive/90 euler:*:[svg]:text-current",
       },
     },
     defaultVariants: {
@@ -38,7 +38,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="alert-title"
       className={cn(
-        "font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground",
+        "euler:font-medium euler:group-has-[>svg]/alert:col-start-2 euler:[&_a]:underline euler:[&_a]:underline-offset-3 euler:[&_a]:hover:text-foreground",
         className
       )}
       {...props}
@@ -54,7 +54,7 @@ function AlertDescription({
     <div
       data-slot="alert-description"
       className={cn(
-        "text-sm text-balance text-muted-foreground md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+        "euler:text-sm euler:text-balance euler:text-muted-foreground euler:md:text-pretty euler:[&_a]:underline euler:[&_a]:underline-offset-3 euler:[&_a]:hover:text-foreground euler:[&_p:not(:last-child)]:mb-4",
         className
       )}
       {...props}
@@ -66,7 +66,7 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
-      className={cn("absolute top-2.5 right-3", className)}
+      className={cn("euler:absolute euler:top-2.5 euler:right-3", className)}
       {...props}
     />
   )

@@ -5,6 +5,7 @@ node_modules/
 # Build output / caches
 dist/
 dist-ssr/
+*.tgz
 *.tsbuildinfo
 .tmp/
 .cache/

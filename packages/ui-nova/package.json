@@ -1,9 +1,9 @@
 {
   "name": "@euler/ui-nova",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Euler design-system primitives in the shadcn base-nova style (admin console; rounded-rect). Button, Sidebar, Breadcrumb, Sheet, DropdownMenu, Card, etc. Built on @euler/ui-core. Source-distributed.",
+  "description": "Euler design-system primitives in the shadcn base-nova style (admin console; rounded-rect). Button, Sidebar, Breadcrumb, Sheet, DropdownMenu, Card, etc. Built on @euler/ui-core. Prebuilt ESM, declarations and automatically loaded CSS.",
   "keywords": [
     "euler",
     "design-system",
@@ -27,39 +27,118 @@
     "**/*.css"
   ],
   "files": [
-    "src"
+    "dist"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "node ../../scripts/build-package.mjs ui-nova",
+    "dev:js": "node ../../scripts/build-package.mjs ui-nova --watch",
+    "dev:types": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "prepack": "pnpm run build"
   },
   "exports": {
-    "./i18n": "./src/i18n/index.ts",
-    "./*": "./src/ui/*.tsx"
+    "./alert-dialog": {
+      "types": "./dist/types/ui/alert-dialog.d.ts",
+      "import": "./dist/alert-dialog.js",
+      "default": "./dist/alert-dialog.js"
+    },
+    "./avatar": {
+      "types": "./dist/types/ui/avatar.d.ts",
+      "import": "./dist/avatar.js",
+      "default": "./dist/avatar.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/types/ui/breadcrumb.d.ts",
+      "import": "./dist/breadcrumb.js",
+      "default": "./dist/breadcrumb.js"
+    },
+    "./button": {
+      "types": "./dist/types/ui/button.d.ts",
+      "import": "./dist/button.js",
+      "default": "./dist/button.js"
+    },
+    "./card": {
+      "types": "./dist/types/ui/card.d.ts",
+      "import": "./dist/card.js",
+      "default": "./dist/card.js"
+    },
+    "./collapsible": {
+      "types": "./dist/types/ui/collapsible.d.ts",
+      "import": "./dist/collapsible.js",
+      "default": "./dist/collapsible.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/types/ui/dropdown-menu.d.ts",
+      "import": "./dist/dropdown-menu.js",
+      "default": "./dist/dropdown-menu.js"
+    },
+    "./field": {
+      "types": "./dist/types/ui/field.d.ts",
+      "import": "./dist/field.js",
+      "default": "./dist/field.js"
+    },
+    "./input": {
+      "types": "./dist/types/ui/input.d.ts",
+      "import": "./dist/input.js",
+      "default": "./dist/input.js"
+    },
+    "./label": {
+      "types": "./dist/types/ui/label.d.ts",
+      "import": "./dist/label.js",
+      "default": "./dist/label.js"
+    },
+    "./separator": {
+      "types": "./dist/types/ui/separator.d.ts",
+      "import": "./dist/separator.js",
+      "default": "./dist/separator.js"
+    },
+    "./sheet": {
+      "types": "./dist/types/ui/sheet.d.ts",
+      "import": "./dist/sheet.js",
+      "default": "./dist/sheet.js"
+    },
+    "./sidebar": {
+      "types": "./dist/types/ui/sidebar.d.ts",
+      "import": "./dist/sidebar.js",
+      "default": "./dist/sidebar.js"
+    },
+    "./skeleton": {
+      "types": "./dist/types/ui/skeleton.d.ts",
+      "import": "./dist/skeleton.js",
+      "default": "./dist/skeleton.js"
+    },
+    "./tooltip": {
+      "types": "./dist/types/ui/tooltip.d.ts",
+      "import": "./dist/tooltip.js",
+      "default": "./dist/tooltip.js"
+    },
+    "./i18n": {
+      "types": "./dist/types/i18n/index.d.ts",
+      "import": "./dist/i18n.js",
+      "default": "./dist/i18n.js"
+    },
+    "./styles.css": "./dist/styles.css"
   },
   "publishConfig": {
     "registry": "https://repo.eulerproject.io/repository/euler-npm-registry/",
     "access": "restricted"
   },
   "dependencies": {
-    "@euler/ui-core": "workspace:*"
+    "@euler/ui-core": "workspace:*",
+    "@base-ui/react": "^1.7.0",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^0.469.0"
   },
   "devDependencies": {
-    "@base-ui/react": "^1.7.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "class-variance-authority": "^0.7.1",
     "i18next": "^26.3.1",
-    "lucide-react": "^0.469.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-i18next": "^17.0.8",
-    "typescript": "^5.6.2"
+    "react-i18next": "^17.0.8"
   },
   "peerDependencies": {
-    "@base-ui/react": "^1.7.0",
-    "class-variance-authority": "^0.7.1",
     "i18next": "^26.0.0",
-    "lucide-react": "^0.469.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "^17.0.0"

@@ -137,7 +137,7 @@ function SidebarProvider({
           } as React.CSSProperties
         }
         className={cn(
-          "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
+          "euler:group/sidebar-wrapper euler:flex euler:min-h-svh euler:w-full euler:has-data-[variant=inset]:bg-sidebar",
           className
         )}
         {...props}
@@ -169,7 +169,7 @@ function Sidebar({
       <div
         data-slot="sidebar"
         className={cn(
-          "flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground",
+          "euler:flex euler:h-full euler:w-(--sidebar-width) euler:flex-col euler:bg-sidebar euler:text-sidebar-foreground",
           className
         )}
         {...props}
@@ -187,7 +187,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+          className="euler:data-[side=left]:w-(--sidebar-width) euler:data-[side=right]:w-(--sidebar-width) euler:bg-sidebar euler:p-0 euler:text-sidebar-foreground euler:[&>button]:hidden"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
@@ -195,11 +195,11 @@ function Sidebar({
           }
           side={side}
         >
-          <SheetHeader className="sr-only">
+          <SheetHeader className="euler:sr-only">
             <SheetTitle>{t('shell.sidebar_title')}</SheetTitle>
             <SheetDescription>{t('shell.sidebar_description')}</SheetDescription>
           </SheetHeader>
-          <div className="flex h-full w-full flex-col">{children}</div>
+          <div className="euler:flex euler:h-full euler:w-full euler:flex-col">{children}</div>
         </SheetContent>
       </Sheet>
     )
@@ -207,7 +207,7 @@ function Sidebar({
 
   return (
     <div
-      className="group peer hidden text-sidebar-foreground md:block"
+      className="euler:group euler:peer euler:hidden euler:text-sidebar-foreground euler:md:block"
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
@@ -218,23 +218,23 @@ function Sidebar({
       <div
         data-slot="sidebar-gap"
         className={cn(
-          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear",
-          "group-data-[collapsible=offcanvas]:w-0",
-          "group-data-[side=right]:rotate-180",
+          "euler:relative euler:w-(--sidebar-width) euler:bg-transparent euler:transition-[width] euler:duration-200 euler:ease-linear",
+          "euler:group-data-[collapsible=offcanvas]:w-0",
+          "euler:group-data-[side=right]:rotate-180",
           variant === "floating" || variant === "inset"
-            ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
-            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
+            ? "euler:group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
+            : "euler:group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
         )}
       />
       <div
         data-slot="sidebar-container"
         data-side={side}
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
+          "euler:fixed euler:inset-y-0 euler:z-10 euler:hidden euler:h-svh euler:w-(--sidebar-width) euler:transition-[left,right,width] euler:duration-200 euler:ease-linear euler:data-[side=left]:left-0 euler:data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] euler:data-[side=right]:right-0 euler:data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] euler:md:flex",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
-            ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
-            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
+            ? "euler:p-2 euler:group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
+            : "euler:group-data-[collapsible=icon]:w-(--sidebar-width-icon) euler:group-data-[side=left]:border-r euler:group-data-[side=right]:border-l",
           className
         )}
         {...props}
@@ -242,7 +242,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border"
+          className="euler:flex euler:size-full euler:flex-col euler:bg-sidebar euler:group-data-[variant=floating]:rounded-lg euler:group-data-[variant=floating]:shadow-sm euler:group-data-[variant=floating]:ring-1 euler:group-data-[variant=floating]:ring-sidebar-border"
         >
           {children}
         </div>
@@ -273,7 +273,7 @@ function SidebarTrigger({
       {...props}
     >
       <PanelLeftIcon />
-      <span className="sr-only">{t('shell.sidebar_toggle')}</span>
+      <span className="euler:sr-only">{t('shell.sidebar_toggle')}</span>
     </Button>
   )
 }
@@ -292,12 +292,12 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
       onClick={toggleSidebar}
       title={label}
       className={cn(
-        "absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
-        "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
-        "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
-        "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar",
-        "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
-        "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
+        "euler:absolute euler:inset-y-0 euler:z-20 euler:hidden euler:w-4 euler:transition-all euler:ease-linear euler:group-data-[side=left]:-right-4 euler:group-data-[side=right]:left-0 euler:after:absolute euler:after:inset-y-0 euler:after:start-1/2 euler:after:w-[2px] euler:hover:after:bg-sidebar-border euler:sm:flex euler:ltr:-translate-x-1/2 euler:rtl:-translate-x-1/2",
+        "euler:in-data-[side=left]:cursor-w-resize euler:in-data-[side=right]:cursor-e-resize",
+        "euler:[[data-side=left][data-state=collapsed]_&]:cursor-e-resize euler:[[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
+        "euler:group-data-[collapsible=offcanvas]:translate-x-0 euler:group-data-[collapsible=offcanvas]:after:left-full euler:hover:group-data-[collapsible=offcanvas]:bg-sidebar",
+        "euler:[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
+        "euler:[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
         className
       )}
       {...props}
@@ -310,7 +310,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "euler:relative euler:flex euler:w-full euler:flex-1 euler:flex-col euler:bg-background euler:md:peer-data-[variant=inset]:m-2 euler:md:peer-data-[variant=inset]:ml-0 euler:md:peer-data-[variant=inset]:rounded-xl euler:md:peer-data-[variant=inset]:shadow-sm euler:md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}
       {...props}
@@ -326,7 +326,7 @@ function SidebarInput({
     <Input
       data-slot="sidebar-input"
       data-sidebar="input"
-      className={cn("h-8 w-full bg-background shadow-none", className)}
+      className={cn("euler:h-8 euler:w-full euler:bg-background euler:shadow-none", className)}
       {...props}
     />
   )
@@ -337,7 +337,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className={cn("flex flex-col gap-2 p-2", className)}
+      className={cn("euler:flex euler:flex-col euler:gap-2 euler:p-2", className)}
       {...props}
     />
   )
@@ -348,7 +348,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-footer"
       data-sidebar="footer"
-      className={cn("flex flex-col gap-2 p-2", className)}
+      className={cn("euler:flex euler:flex-col euler:gap-2 euler:p-2", className)}
       {...props}
     />
   )
@@ -362,7 +362,7 @@ function SidebarSeparator({
     <Separator
       data-slot="sidebar-separator"
       data-sidebar="separator"
-      className={cn("mx-2 w-auto bg-sidebar-border", className)}
+      className={cn("euler:mx-2 euler:w-auto euler:bg-sidebar-border", className)}
       {...props}
     />
   )
@@ -374,7 +374,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-content"
       data-sidebar="content"
       className={cn(
-        "no-scrollbar flex min-h-0 flex-1 flex-col gap-0 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
+        "euler:no-scrollbar euler:flex euler:min-h-0 euler:flex-1 euler:flex-col euler:gap-0 euler:overflow-auto euler:group-data-[collapsible=icon]:overflow-hidden",
         className
       )}
       {...props}
@@ -387,7 +387,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-group"
       data-sidebar="group"
-      className={cn("relative flex w-full min-w-0 flex-col p-2", className)}
+      className={cn("euler:relative euler:flex euler:w-full euler:min-w-0 euler:flex-col euler:p-2", className)}
       {...props}
     />
   )
@@ -403,7 +403,7 @@ function SidebarGroupLabel({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+          "euler:flex euler:h-8 euler:shrink-0 euler:items-center euler:rounded-md euler:px-2 euler:text-xs euler:font-medium euler:text-sidebar-foreground/70 euler:ring-sidebar-ring euler:outline-hidden euler:transition-[margin,opacity] euler:duration-200 euler:ease-linear euler:group-data-[collapsible=icon]:-mt-8 euler:group-data-[collapsible=icon]:opacity-0 euler:focus-visible:ring-2 euler:[&>svg]:size-4 euler:[&>svg]:shrink-0",
           className
         ),
       },
@@ -427,7 +427,7 @@ function SidebarGroupAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "euler:absolute euler:top-3.5 euler:right-3 euler:flex euler:aspect-square euler:w-5 euler:items-center euler:justify-center euler:rounded-md euler:p-0 euler:text-sidebar-foreground euler:ring-sidebar-ring euler:outline-hidden euler:transition-transform euler:group-data-[collapsible=icon]:hidden euler:after:absolute euler:after:-inset-2 euler:hover:bg-sidebar-accent euler:hover:text-sidebar-accent-foreground euler:focus-visible:ring-2 euler:md:after:hidden euler:[&>svg]:size-4 euler:[&>svg]:shrink-0",
           className
         ),
       },
@@ -449,7 +449,7 @@ function SidebarGroupContent({
     <div
       data-slot="sidebar-group-content"
       data-sidebar="group-content"
-      className={cn("w-full text-sm", className)}
+      className={cn("euler:w-full euler:text-sm", className)}
       {...props}
     />
   )
@@ -460,7 +460,7 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
     <ul
       data-slot="sidebar-menu"
       data-sidebar="menu"
-      className={cn("flex w-full min-w-0 flex-col gap-0", className)}
+      className={cn("euler:flex euler:w-full euler:min-w-0 euler:flex-col euler:gap-0", className)}
       {...props}
     />
   )
@@ -471,25 +471,25 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
     <li
       data-slot="sidebar-menu-item"
       data-sidebar="menu-item"
-      className={cn("group/menu-item relative", className)}
+      className={cn("euler:group/menu-item euler:relative", className)}
       {...props}
     />
   )
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+  "euler:peer/menu-button euler:group/menu-button euler:flex euler:w-full euler:items-center euler:gap-2 euler:overflow-hidden euler:rounded-md euler:p-2 euler:text-left euler:text-sm euler:ring-sidebar-ring euler:outline-hidden euler:transition-[width,height,padding] euler:group-has-data-[sidebar=menu-action]/menu-item:pr-8 euler:group-data-[collapsible=icon]:size-8! euler:group-data-[collapsible=icon]:p-2! euler:hover:bg-sidebar-accent euler:hover:text-sidebar-accent-foreground euler:focus-visible:ring-2 euler:active:bg-sidebar-accent euler:active:text-sidebar-accent-foreground euler:disabled:pointer-events-none euler:disabled:opacity-50 euler:aria-disabled:pointer-events-none euler:aria-disabled:opacity-50 euler:data-open:hover:bg-sidebar-accent euler:data-open:hover:text-sidebar-accent-foreground euler:data-active:bg-sidebar-accent euler:data-active:font-medium euler:data-active:text-sidebar-accent-foreground euler:[&_svg]:size-4 euler:[&_svg]:shrink-0 euler:[&>span:last-child]:truncate",
   {
     variants: {
       variant: {
-        default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+        default: "euler:hover:bg-sidebar-accent euler:hover:text-sidebar-accent-foreground",
         outline:
-          "bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
+          "euler:bg-background euler:shadow-[0_0_0_1px_var(--sidebar-border)] euler:hover:bg-sidebar-accent euler:hover:text-sidebar-accent-foreground euler:hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
       },
       size: {
-        default: "h-8 text-sm",
-        sm: "h-7 text-xs",
-        lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
+        default: "euler:h-8 euler:text-sm",
+        sm: "euler:h-7 euler:text-xs",
+        lg: "euler:h-12 euler:text-sm euler:group-data-[collapsible=icon]:p-0!",
       },
     },
     defaultVariants: {
@@ -567,9 +567,9 @@ function SidebarMenuAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "euler:absolute euler:top-1.5 euler:right-1 euler:flex euler:aspect-square euler:w-5 euler:items-center euler:justify-center euler:rounded-md euler:p-0 euler:text-sidebar-foreground euler:ring-sidebar-ring euler:outline-hidden euler:transition-transform euler:group-data-[collapsible=icon]:hidden euler:peer-hover/menu-button:text-sidebar-accent-foreground euler:peer-data-[size=default]/menu-button:top-1.5 euler:peer-data-[size=lg]/menu-button:top-2.5 euler:peer-data-[size=sm]/menu-button:top-1 euler:after:absolute euler:after:-inset-2 euler:hover:bg-sidebar-accent euler:hover:text-sidebar-accent-foreground euler:focus-visible:ring-2 euler:md:after:hidden euler:[&>svg]:size-4 euler:[&>svg]:shrink-0",
           showOnHover &&
-            "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
+            "euler:group-focus-within/menu-item:opacity-100 euler:group-hover/menu-item:opacity-100 euler:peer-data-active/menu-button:text-sidebar-accent-foreground euler:aria-expanded:opacity-100 euler:md:opacity-0",
           className
         ),
       },
@@ -592,7 +592,7 @@ function SidebarMenuBadge({
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        "pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
+        "euler:pointer-events-none euler:absolute euler:right-1 euler:flex euler:h-5 euler:min-w-5 euler:items-center euler:justify-center euler:rounded-md euler:px-1 euler:text-xs euler:font-medium euler:text-sidebar-foreground euler:tabular-nums euler:select-none euler:group-data-[collapsible=icon]:hidden euler:peer-hover/menu-button:text-sidebar-accent-foreground euler:peer-data-[size=default]/menu-button:top-1.5 euler:peer-data-[size=lg]/menu-button:top-2.5 euler:peer-data-[size=sm]/menu-button:top-1 euler:peer-data-active/menu-button:text-sidebar-accent-foreground",
         className
       )}
       {...props}
@@ -616,17 +616,17 @@ function SidebarMenuSkeleton({
     <div
       data-slot="sidebar-menu-skeleton"
       data-sidebar="menu-skeleton"
-      className={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
+      className={cn("euler:flex euler:h-8 euler:items-center euler:gap-2 euler:rounded-md euler:px-2", className)}
       {...props}
     >
       {showIcon && (
         <Skeleton
-          className="size-4 rounded-md"
+          className="euler:size-4 euler:rounded-md"
           data-sidebar="menu-skeleton-icon"
         />
       )}
       <Skeleton
-        className="h-4 max-w-(--skeleton-width) flex-1"
+        className="euler:h-4 euler:max-w-(--skeleton-width) euler:flex-1"
         data-sidebar="menu-skeleton-text"
         style={
           {
@@ -644,7 +644,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
       data-slot="sidebar-menu-sub"
       data-sidebar="menu-sub"
       className={cn(
-        "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
+        "euler:mx-3.5 euler:flex euler:min-w-0 euler:translate-x-px euler:flex-col euler:gap-1 euler:border-l euler:border-sidebar-border euler:px-2.5 euler:py-0.5 euler:group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}
@@ -660,7 +660,7 @@ function SidebarMenuSubItem({
     <li
       data-slot="sidebar-menu-sub-item"
       data-sidebar="menu-sub-item"
-      className={cn("group/menu-sub-item relative", className)}
+      className={cn("euler:group/menu-sub-item euler:relative", className)}
       {...props}
     />
   )
@@ -682,7 +682,7 @@ function SidebarMenuSubButton({
     props: mergeProps<"a">(
       {
         className: cn(
-          "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
+          "euler:flex euler:h-7 euler:min-w-0 euler:-translate-x-px euler:items-center euler:gap-2 euler:overflow-hidden euler:rounded-md euler:px-2 euler:text-sidebar-foreground euler:ring-sidebar-ring euler:outline-hidden euler:group-data-[collapsible=icon]:hidden euler:hover:bg-sidebar-accent euler:hover:text-sidebar-accent-foreground euler:focus-visible:ring-2 euler:active:bg-sidebar-accent euler:active:text-sidebar-accent-foreground euler:disabled:pointer-events-none euler:disabled:opacity-50 euler:aria-disabled:pointer-events-none euler:aria-disabled:opacity-50 euler:data-[size=md]:text-sm euler:data-[size=sm]:text-xs euler:data-active:bg-sidebar-accent euler:data-active:text-sidebar-accent-foreground euler:[&>span:last-child]:truncate euler:[&>svg]:size-4 euler:[&>svg]:shrink-0 euler:[&>svg]:text-sidebar-accent-foreground",
           className
         ),
       },

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "../lib/utils"
 import { OTPInput, OTPInputContext } from "input-otp"
 import { MinusIcon } from "lucide-react"
 
@@ -14,11 +14,11 @@ function InputOTP({
     <OTPInput
       data-slot="input-otp"
       containerClassName={cn(
-        "cn-input-otp flex items-center has-disabled:opacity-50",
+        "cn-input-otp euler:flex euler:items-center euler:has-disabled:opacity-50",
         containerClassName
       )}
       spellCheck={false}
-      className={cn("disabled:cursor-not-allowed", className)}
+      className={cn("euler:disabled:cursor-not-allowed", className)}
       {...props}
     />
   )
@@ -47,7 +47,7 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
         // proportion rules reserve the theme's large radius steps for
         // larger surfaces, and full circles would put the shape ahead
         // of the digits.
-        "flex items-center gap-2.5 rounded-[11px] has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
+        "euler:flex euler:items-center euler:gap-2.5 euler:rounded-[11px] euler:has-aria-invalid:border-destructive euler:has-aria-invalid:ring-3 euler:has-aria-invalid:ring-destructive/20 euler:dark:has-aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
@@ -72,26 +72,26 @@ function InputOTPSlot({
       className={cn(
         // s and r from the row-geometry recipe on InputOTPGroup:
         // s = 41px, r = 11px.
-        "relative flex size-[41px] items-center justify-center rounded-[11px] border border-input bg-input/50 text-sm transition-all outline-none aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-3 data-[active=true]:ring-ring/30 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40",
+        "euler:relative euler:flex euler:size-[41px] euler:items-center euler:justify-center euler:rounded-[11px] euler:border euler:border-input euler:bg-input/50 euler:text-sm euler:transition-all euler:outline-none euler:aria-invalid:border-destructive euler:data-[active=true]:z-10 euler:data-[active=true]:border-ring euler:data-[active=true]:ring-3 euler:data-[active=true]:ring-ring/30 euler:data-[active=true]:aria-invalid:ring-destructive/20 euler:dark:data-[active=true]:aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
     >
       {char}
       {hasFakeCaret && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-4 w-px animate-caret-blink bg-foreground duration-1000" />
+        <div className="euler:pointer-events-none euler:absolute euler:inset-0 euler:flex euler:items-center euler:justify-center">
+          <div className="euler:h-4 euler:w-px euler:animate-caret-blink euler:bg-foreground euler:duration-1000" />
         </div>
       )}
     </div>
   )
 }
 
-function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
+function InputOTPSeparator({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-separator"
-      className="flex items-center [&_svg:not([class*='size-'])]:size-4"
+      className={cn("euler:flex euler:items-center euler:[&_svg:not([class*='size-'])]:size-4", className)}
       role="separator"
       {...props}
     >

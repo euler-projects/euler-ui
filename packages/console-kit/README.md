@@ -15,8 +15,9 @@ and [`@euler/ui-core`](../ui-core/README.md):
   plus locale-aware `fmtDateTime` / `fmtDate` / `fmtCalendarDate` and column-width
   helpers.
 
-**Source-distributed**: ships raw `.tsx` / `.ts` / `.css`, compiled by the consuming
-app's Vite. Part of the [`euler-ui`](../../README.md) monorepo.
+Ships compiled ESM, TypeScript declarations, and self-loading precompiled CSS;
+see [`euler-ui`](../../README.md) for the internal development workflow.
+Consuming apps no longer compile library sources.
 
 ## Install
 
@@ -28,27 +29,19 @@ app's Vite. Part of the [`euler-ui`](../../README.md) monorepo.
 npm install @euler/console-kit   # pulls @euler/ui-nova + @euler/ui-core automatically
 ```
 
-Peer dependencies the app must provide: `react`, `react-dom`, `antd`,
-`@ant-design/icons`, `i18next`, `react-i18next`, `@fluent/langneg`, `lucide-react`,
-`react-router` (plus the peers of `@euler/ui-nova` and `@euler/ui-core`).
+Shared peer dependencies: `react`, `react-dom`, `antd`, `i18next`,
+`react-i18next`, and `react-router`. Internal implementation dependencies such
+as icons are declared directly by the package. `antd` types and React Context
+are part of the public API contract and must use a compatible version.
 
-## Consumer setup (Tailwind v4 + Vite)
+## Consuming in Apps
 
-```css
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@euler/ui-core/theme.css";
-@source "../node_modules/@euler/ui-core/src";
-@source "../node_modules/@euler/ui-nova/src";
-@source "../node_modules/@euler/console-kit/src";
-```
-
-```ts
-// vite.config.ts
-optimizeDeps: { exclude: ['@euler/ui-core', '@euler/ui-nova', '@euler/console-kit'] },
-resolve: { dedupe: ['react', 'react-dom'] },
-```
+Keep your standard React/CSS build pipeline and import components directly. The
+`components`, `layout`, and `table` entry points automatically import the
+console stylesheet, and underlying Nova primitives carry their own styles. No
+manual CSS imports, `eulerUI()`, library `@source` scanning, or `optimizeDeps`
+exclusions are needed. Your app's own Tailwind setup continues to work
+independently.
 
 ## i18n bootstrap
 

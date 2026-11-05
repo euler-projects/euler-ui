@@ -1,7 +1,9 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import enUS from 'antd/locale/en_US';
-import zhCN from 'antd/locale/zh_CN';
+// Import the pure-ESM builds (antd/locale/* are CJS shims that need bundler
+// interop; consumers linking this package as source may not pre-bundle them).
+import enUS from 'antd/es/locale/en_US';
+import zhCN from 'antd/es/locale/zh_CN';
 import type { Locale } from 'antd/es/locale';
 
 import { uiResources } from '@euler/ui-nova/i18n';

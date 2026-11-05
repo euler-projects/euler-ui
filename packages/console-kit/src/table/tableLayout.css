@@ -10,11 +10,13 @@
  * (cross-cell coordination cannot live in one cell's state; same
  * shape as antd's own row hover background rule).
  */
-.table-cell-affordance {
-    opacity: 0;
-    transition: opacity 0.15s;
-}
+@layer components.euler.base {
+    .euler-table-cell-affordance {
+        opacity: 0;
+        transition: opacity 0.15s;
+    }
 
-.ant-table-row:hover .table-cell-affordance {
-    opacity: 1;
+    .ant-table-row:hover .euler-table-cell-affordance {
+        opacity: 1;
+    }
 }
