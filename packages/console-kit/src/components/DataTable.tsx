@@ -66,6 +66,8 @@ export interface DataTableProps<T extends object>
   flexFloor?: number;
   /** Explicit `scroll.x` override (rare; the default is derived). */
   scrollX?: number | string;
+  /** Explicit `scroll.y` height for vertical scrolling and `virtual` tables. */
+  scrollY?: number | string;
   /**
    * Keys of the columns visible by default (all columns when absent).
    * The column-settings popover restores to this set.
@@ -165,6 +167,7 @@ export function DataTable<T extends object>({
   columns,
   flexFloor,
   scrollX,
+  scrollY,
   defaultVisibleColumns,
   columnLabels,
   tableLayout = 'fixed',
@@ -220,18 +223,22 @@ export function DataTable<T extends object>({
 
   // ---- Derived geometry ------------------------------------------------------
 
-  const x =
-    scrollX ??
-    (() => {
-      let sum = 0;
-      let hasFlex = false;
-      for (const col of visibleColumns) {
-        const w = col.width;
-        if (typeof w === 'number') sum += w;
-        else hasFlex = true;
-      }
-      return sum + (hasFlex ? (flexFloor ?? DEFAULT_FLEX_FLOOR) : 0);
-    })();
+  const x = useMemo(() => {
+    if (scrollX !== undefined) return scrollX;
+    let sum = 0;
+    let hasFlex = false;
+    for (const col of visibleColumns) {
+      const w = col.width;
+      if (typeof w === 'number') sum += w;
+      else hasFlex = true;
+    }
+    return sum + (hasFlex ? (flexFloor ?? DEFAULT_FLEX_FLOOR) : 0);
+  }, [scrollX, visibleColumns, flexFloor]);
+
+  const scroll = useMemo(
+    () => (scrollY !== undefined ? { x, y: scrollY } : { x }),
+    [x, scrollY],
+  );
 
   // ---- Toolbar row (sole owner: this component) ------------------------------
 
@@ -279,7 +286,7 @@ export function DataTable<T extends object>({
         tableLayout={tableLayout}
         size={size}
         pagination={pagination === undefined ? { pageSize: 20 } : pagination}
-        scroll={{ x }}
+        scroll={scroll}
         {...tableProps}
       />
     </>

@@ -31,9 +31,26 @@ function locale(): string {
   return i18n.language || 'en';
 }
 
+const dateTimeFormatters = new Map<string, Intl.DateTimeFormat>();
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+const calendarDateFormatters = new Map<string, Intl.DateTimeFormat>();
+
+function getFormatter(
+  cache: Map<string, Intl.DateTimeFormat>,
+  options: Intl.DateTimeFormatOptions,
+): Intl.DateTimeFormat {
+  const tag = locale();
+  let fmt = cache.get(tag);
+  if (!fmt) {
+    fmt = new Intl.DateTimeFormat(tag, options);
+    cache.set(tag, fmt);
+  }
+  return fmt;
+}
+
 export function fmtDateTime(iso: string | null | undefined): string {
   if (!iso) return '—';
-  return new Intl.DateTimeFormat(locale(), {
+  return getFormatter(dateTimeFormatters, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -45,7 +62,7 @@ export function fmtDateTime(iso: string | null | undefined): string {
 
 export function fmtDate(iso: string | null | undefined): string {
   if (!iso) return '—';
-  return new Intl.DateTimeFormat(locale(), {
+  return getFormatter(dateFormatters, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -54,7 +71,7 @@ export function fmtDate(iso: string | null | undefined): string {
 
 export function fmtCalendarDate(iso: string | null | undefined): string {
   if (!iso) return '—';
-  return new Intl.DateTimeFormat(locale(), {
+  return getFormatter(calendarDateFormatters, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
