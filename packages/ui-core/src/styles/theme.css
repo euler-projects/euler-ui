@@ -1,5 +1,5 @@
 /* Public theme tokens: plain CSS loaded automatically by component entry points; overridable via CSS custom properties. */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 @layer theme.euler {
 :root {
     --radius: 0.625rem;

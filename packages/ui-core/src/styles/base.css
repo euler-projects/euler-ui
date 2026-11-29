@@ -1,4 +1,6 @@
 /* Scoped base reset: normalizes only elements carrying the private `euler:` prefix (including portals) without global Preflight. */
+@layer properties, theme, base, components, utilities;
+@layer components.euler.base, components.euler.utilities, components.euler.overrides;
 @layer components.euler.base {
   :where([class^="euler:"], [class*=" euler:"]) {
     box-sizing: border-box;

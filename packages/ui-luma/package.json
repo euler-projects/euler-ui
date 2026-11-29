@@ -38,6 +38,11 @@
     "prepack": "node ../../scripts/build-package.mjs ui-luma --prepack"
   },
   "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
     "./alert": {
       "types": "./dist/types/ui/alert.d.ts",
       "import": "./dist/alert.js",
@@ -76,7 +81,7 @@
     "access": "restricted"
   },
   "dependencies": {
-    "@euler/ui-core": "workspace:*",
+    "@euler/ui-core": "workspace:~",
     "@base-ui/react": "^1.7.0",
     "class-variance-authority": "^0.7.1",
     "input-otp": "^1.5.0",

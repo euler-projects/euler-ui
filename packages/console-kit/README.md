@@ -36,12 +36,7 @@ are part of the public API contract and must use a compatible version.
 
 ## Consuming in Apps
 
-Keep your standard React/CSS build pipeline and import components directly. The
-`components`, `layout`, and `table` entry points automatically import the
-console stylesheet, and underlying Nova primitives carry their own styles. No
-manual CSS imports, `eulerUI()`, library `@source` scanning, or `optimizeDeps`
-exclusions are needed. Your app's own Tailwind setup continues to work
-independently.
+Keep your standard React/CSS build pipeline and import components from either the root barrel (`@euler/console-kit`) or feature subpaths (`components`, `layout`, `table`, `i18n`). Styled entry points automatically import `@euler/ui-core/theme.css`, `@euler/ui-core/base.css`, `@euler/ui-nova/styles.css`, and deduplicated console styles. No manual CSS imports, `eulerUI()`, library `@source` scanning, or `optimizeDeps` exclusions are needed. Your app's own Tailwind setup continues to work independently.
 
 ## i18n bootstrap
 

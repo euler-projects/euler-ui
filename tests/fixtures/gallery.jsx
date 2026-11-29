@@ -19,7 +19,7 @@ import { DataTable, InfoDescriptions } from '@euler/console-kit/components';
 export default function Gallery() {
   const [selected, setSelected] = useState('a');
   const [action, setAction] = useState('Unselected');
-  return <section id="full-gallery" style={{ padding: 24 }}>
+  return <section id="full-gallery" style={{ padding: 24, paddingLeft: 280 }}>
     <h2>Full Component Suite Regression</h2>
     <Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href="#">Home</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>Components</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>
     <Card style={{ maxWidth: 480 }}>

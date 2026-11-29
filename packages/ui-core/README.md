@@ -14,11 +14,13 @@ has been removed.
 
 | Subpath | What |
 | --- | --- |
+| `@euler/ui-core` | Root barrel re-exporting `cn`, `useIsMobile`, `createIcon`, `createLocaleMatcher` |
 | `@euler/ui-core/utils` | `cn` (clsx + tailwind-merge) |
 | `@euler/ui-core/hooks` | `useIsMobile` |
 | `@euler/ui-core/icons` | `createIcon` factory + `CustomIconProps` / `IconPath` types |
 | `@euler/ui-core/i18n` | `createLocaleMatcher` (BCP 47 negotiation via `@fluent/langneg`, antd-free) |
 | `@euler/ui-core/theme.css` | Plain CSS design tokens, loaded automatically by component entry points; contains no global Preflight reset |
+| `@euler/ui-core/base.css` | Scoped base reset for `euler:` elements, loaded automatically once across all styled packages |
 
 No antd, no Base UI, no Lucide. `react` is a peer dependency; class-merging and
 locale negotiation libraries are installed automatically as direct dependencies.

@@ -27,13 +27,19 @@ export function runtimeManifest(manifest) {
     if (hostPeers.has(name)) peerDependencies[name] = version;
     else dependencies[name] = version;
   }
-  return { dependencies, peerDependencies };
+  return {
+    dependencies,
+    peerDependencies,
+    ...(manifest.peerDependenciesMeta ? { peerDependenciesMeta: manifest.peerDependenciesMeta } : {}),
+  };
 }
 
 export async function entriesFor(pkg, gate = false) {
-  if (fixedEntries[pkg]) return fixedEntries[pkg];
+  if (fixedEntries[pkg]) {
+    return gate ? fixedEntries[pkg] : { index: 'index.ts', ...fixedEntries[pkg] };
+  }
   const dir = join(root, 'packages', pkg, 'src/ui');
-  const entries = {};
+  const entries = gate ? {} : { index: 'index.ts' };
   for (const name of (await readdir(dir)).filter((name) => name.endsWith('.tsx')).sort()) {
     const key = name.slice(0, -4);
     if (gate && !(pkg === 'ui-nova' ? gateComponents.has(key) : key === 'button')) continue;
@@ -62,14 +68,20 @@ export async function buildPackage(pkg, { gate = false, watch = false, prepack =
   const stylesheet = join(dir, 'src/styles/index.ts');
   const staticAssets = {
     'LICENSE.txt': join(root, 'LICENSE'),
-    ...(pkg === 'ui-core' ? { 'theme.css': join(dir, 'src/styles/theme.css') } : {}),
+    ...(pkg === 'ui-core' ? { 'theme.css': join(dir, 'src/styles/theme.css'), 'base.css': join(dir, 'src/styles/base.css') } : {}),
     ...(pkg === 'ui-luma' ? { 'theme-luma.css': join(dir, 'src/styles/theme-luma.css'), 'Inter-LICENSE.txt': join(root, 'node_modules/@fontsource-variable/inter/LICENSE') } : {}),
   };
+  const deduplicateAgainst = pkg === 'console-kit'
+    ? [await readFile(join(root, 'packages/ui-nova/dist/styles.css'), 'utf8')]
+    : [];
+  const styleBanner = pkg === 'console-kit'
+    ? 'import "@euler/ui-core/theme.css";\nimport "@euler/ui-core/base.css";\nimport "@euler/ui-nova/styles.css";\nimport "./styles.css";'
+    : 'import "@euler/ui-core/theme.css";\nimport "@euler/ui-core/base.css";\nimport "./styles.css";';
   await build({
     root: dir,
     configFile: false,
     resolve: { alias: { '@': join(dir, 'src') } },
-    plugins: [react(), tailwindcss(), isolateLibraryCss(), {
+    plugins: [react(), tailwindcss(), isolateLibraryCss({ deduplicateAgainst }), {
       name: 'euler-static-assets',
       buildStart() { for (const path of Object.values(staticAssets)) this.addWatchFile(path); },
       async generateBundle() {
@@ -102,7 +114,7 @@ export async function buildPackage(pkg, { gate = false, watch = false, prepack =
         output: {
           chunkFileNames: 'chunks/[name]-[hash].js',
           banner: (chunk) => styled && chunk.isEntry && styleNames.has(chunk.name)
-            ? 'import "@euler/ui-core/theme.css";\nimport "./styles.css";'
+            ? styleBanner
             : '',
         },
       },
@@ -117,9 +129,12 @@ export async function buildPackage(pkg, { gate = false, watch = false, prepack =
     for (const [name, version] of Object.entries(runtime.dependencies)) {
       if (version.startsWith('workspace:')) runtime.dependencies[name] = gateVersion;
     }
-    const exports = Object.fromEntries(Object.keys(entries).map((name) => [`./${name}`, `./dist/${name}.js`]));
+    const exports = Object.fromEntries(Object.keys(entries).map((name) => [name === 'index' ? '.' : `./${name}`, `./dist/${name}.js`]));
     if (styled) exports['./styles.css'] = './dist/styles.css';
-    if (pkg === 'ui-core') exports['./theme.css'] = './dist/theme.css';
+    if (pkg === 'ui-core') {
+      exports['./theme.css'] = './dist/theme.css';
+      exports['./base.css'] = './dist/base.css';
+    }
     await mkdir(output, { recursive: true });
     await writeFile(join(output, 'package.json'), JSON.stringify({
       name: manifest.name,

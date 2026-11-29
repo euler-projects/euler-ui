@@ -29,7 +29,9 @@ and locale matching. `@euler/console-kit` builds the admin shell on nova.
 ## Consuming in Apps
 
 ```tsx
-import { Button } from '@euler/ui-nova/button';
+import { Button, Input } from '@euler/ui-nova';
+// Or import individual subpaths:
+// import { Button } from '@euler/ui-nova/button';
 
 export function Example() {
   return <Button variant="outline">Save</Button>;

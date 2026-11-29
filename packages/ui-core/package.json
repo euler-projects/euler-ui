@@ -36,6 +36,11 @@
     "prepack": "node ../../scripts/build-package.mjs ui-core --prepack"
   },
   "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
     "./utils": {
       "types": "./dist/types/lib/utils.d.ts",
       "import": "./dist/utils.js",
@@ -56,7 +61,8 @@
       "import": "./dist/i18n.js",
       "default": "./dist/i18n.js"
     },
-    "./theme.css": "./dist/theme.css"
+    "./theme.css": "./dist/theme.css",
+    "./base.css": "./dist/base.css"
   },
   "publishConfig": {
     "registry": "https://repo.eulerproject.io/repository/euler-npm-registry/",

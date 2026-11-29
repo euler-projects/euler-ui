@@ -30,10 +30,10 @@ package.
 ## Usage
 
 ```tsx
-import { Button } from '@euler/ui-luma/button';
-import { Input } from '@euler/ui-luma/input';
-import { InputOTP } from '@euler/ui-luma/input-otp';
-import { cn } from '@euler/ui-core/utils';
+import { Button, Input, InputOTP } from '@euler/ui-luma';
+// Or import individual subpaths:
+// import { Button } from '@euler/ui-luma/button';
+import { cn } from '@euler/ui-core';
 ```
 
 ## Styling & Bundling

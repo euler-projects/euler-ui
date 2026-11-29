@@ -1,5 +1,5 @@
 /* Shared entry point for the shadcn CLI and library builds; fonts and animations are bundled by the library. */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 @layer components.euler.base, components.euler.utilities, components.euler.overrides;
 @import "tailwindcss/theme.css" layer(theme.euler) prefix(euler);
 @import "tailwindcss/utilities.css" layer(components.euler.utilities) prefix(euler) source(none);
@@ -8,7 +8,6 @@
 @import "@fontsource-variable/inter";
 @import "./theme-luma.css";
 @import "../../../ui-core/src/styles/tailwind.css";
-@import "../../../ui-core/src/styles/base.css";
 @source "../ui";
 
 @layer components.euler.base {

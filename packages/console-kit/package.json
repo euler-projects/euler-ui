@@ -38,6 +38,11 @@
     "prepack": "node ../../scripts/build-package.mjs console-kit --prepack"
   },
   "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
     "./components": {
       "types": "./dist/types/components/index.d.ts",
       "import": "./dist/components.js",
@@ -65,8 +70,8 @@
     "access": "restricted"
   },
   "dependencies": {
-    "@euler/ui-core": "workspace:*",
-    "@euler/ui-nova": "workspace:*",
+    "@euler/ui-core": "workspace:~",
+    "@euler/ui-nova": "workspace:~",
     "@ant-design/icons": "^6.2.5",
     "lucide-react": "^0.469.0"
   },

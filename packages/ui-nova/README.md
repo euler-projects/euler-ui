@@ -27,14 +27,14 @@ npm install @euler/ui-nova   # pulls @euler/ui-core automatically
 ## Usage
 
 ```tsx
-import { Button } from '@euler/ui-nova/button';
-import { Sidebar } from '@euler/ui-nova/sidebar';
+import { Button, Sidebar } from '@euler/ui-nova';
+// Or import individual subpaths:
+// import { Button } from '@euler/ui-nova/button';
 // utilities come from core:
-import { cn } from '@euler/ui-core/utils';
-import { createIcon } from '@euler/ui-core/icons';
+import { cn, createIcon } from '@euler/ui-core';
 ```
 
-Component subpaths map 1:1 to the shadcn file names: `@euler/ui-nova/<component>`.
+Both the tree-shakeable root barrel (`@euler/ui-nova`) and 1:1 component subpaths (`@euler/ui-nova/<component>`) are supported. `i18next` and `react-i18next` are optional peer dependencies (only required by `breadcrumb`, `sheet`, and `sidebar`).
 
 ## Styling & Bundling
 

@@ -37,6 +37,11 @@
     "prepack": "node ../../scripts/build-package.mjs ui-nova --prepack"
   },
   "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
     "./alert-dialog": {
       "types": "./dist/types/ui/alert-dialog.d.ts",
       "import": "./dist/alert-dialog.js",
@@ -124,7 +129,7 @@
     "access": "restricted"
   },
   "dependencies": {
-    "@euler/ui-core": "workspace:*",
+    "@euler/ui-core": "workspace:~",
     "@base-ui/react": "^1.7.0",
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^0.469.0"
@@ -142,5 +147,13 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "^17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "i18next": {
+      "optional": true
+    },
+    "react-i18next": {
+      "optional": true
+    }
   }
 }

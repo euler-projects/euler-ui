@@ -1,6 +1,7 @@
-import { DataTable, type DataTableProps } from '@euler/console-kit/components';
+import { DataTable, fmtDateTime, usePageTitle, type DataTableProps } from '@euler/console-kit';
 const rows: DataTableProps<{ id: string }> = { dataSource: [{ id: '1' }], rowKey: 'id' };
+const formatted: string = fmtDateTime('2026-01-01T00:00:00Z');
 const table = <DataTable {...rows} />;
 // @ts-expect-error Row generic type parameter must be preserved.
 const invalid: DataTableProps<{ id: string }> = { dataSource: [{ id: 1 }] };
-void [table, invalid];
+void [table, formatted, usePageTitle, invalid];

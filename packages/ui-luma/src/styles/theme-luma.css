@@ -1,5 +1,5 @@
 /* Public Luma theme extension: plain CSS that does not require Tailwind in consuming apps. */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 @layer theme.euler {
 :root {
     --chart-1: oklch(0.87 0 0);

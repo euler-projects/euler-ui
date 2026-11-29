@@ -83,7 +83,18 @@ for (const pkg of packageNames) {
     const manifest = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'));
     assert.deepEqual(manifest.files, ['dist']);
     assert.equal(manifest.exports['./vite'], undefined);
+    assert.ok(manifest.exports['.'], `${pkg} should expose a root "." barrel export`);
     assert.ok(manifest.sideEffects.includes('**/*.css'));
+    if (pkg === 'ui-nova') {
+      assert.equal(manifest.dependencies['@euler/ui-core'], 'workspace:~');
+      assert.equal(manifest.peerDependenciesMeta?.i18next?.optional, true);
+      assert.equal(manifest.peerDependenciesMeta?.['react-i18next']?.optional, true);
+    } else if (pkg === 'ui-luma') {
+      assert.equal(manifest.dependencies['@euler/ui-core'], 'workspace:~');
+    } else if (pkg === 'console-kit') {
+      assert.equal(manifest.dependencies['@euler/ui-core'], 'workspace:~');
+      assert.equal(manifest.dependencies['@euler/ui-nova'], 'workspace:~');
+    }
     for (const [key, value] of Object.entries(manifest.exports)) {
       for (const target of typeof value === 'string' ? [value] : Object.values(value)) {
         assert.ok(target.startsWith('./dist/'), `${key}: ${target}`);
@@ -97,22 +108,37 @@ for (const pkg of packageNames) {
       if (pkg !== 'ui-core' && name !== 'i18n') {
         assert.match(js, /import ["']\.\/styles\.css["']/);
         assert.match(js, /import ["']@euler\/ui-core\/theme\.css["']/);
+        assert.match(js, /import ["']@euler\/ui-core\/base\.css["']/);
+        if (pkg === 'console-kit') {
+          assert.match(js, /import ["']@euler\/ui-nova\/styles\.css["']/);
+        }
       } else if (pkg === 'ui-core') assert.doesNotMatch(js, /import ["'][^"']+\.css["']/);
+    }
+    if (pkg === 'ui-core') {
+      const baseCss = await readFile(join(dir, 'dist/base.css'), 'utf8');
+      assert.match(baseCss, /@layer properties, theme, base, components, utilities;/);
+      assert.match(baseCss, /@layer components\.euler\.base/);
     }
     if (pkg !== 'ui-core') {
       await assert.rejects(stat(join(dir, 'dist/__styles.js')));
       await assert.rejects(stat(join(dir, 'dist/types/styles')));
       const css = await readFile(join(dir, 'dist/styles.css'), 'utf8');
+      assert.ok(css.startsWith('@layer properties, theme, base, components, utilities;\n'), `${pkg}/styles.css must declare properties layer first`);
+      assert.equal((css.match(/@layer\s+[^;{]+;/g) ?? []).length, 2, `${pkg}/styles.css should not duplicate layer-order declarations`);
       assert.doesNotMatch(css, /@(theme|apply|source|utility|tailwind|custom-variant)\b/);
       assert.equal(css.match(/--tw-[\w-]+/), null, 'should not leave unisolated --tw-* variables');
       assert.doesNotMatch(css, /@keyframes\s+(?!euler-)/);
       assert.doesNotMatch(css, /\.shimmer\s*\{/);
+      assert.doesNotMatch(css, /tab-size:\s*4/, `${pkg}/styles.css should reuse @euler/ui-core/base.css instead of duplicating base reset`);
       assert.match(css, /components\.euler/);
       if (pkg === 'ui-luma') {
         assert.doesNotMatch(css, /data:font\/woff2;base64,/);
         assert.match(css, /url\(["']?\.\/assets\/inter-wght-normal-[a-f0-9]{8}\.woff2["']?\)/);
         const fontFiles = (await readdir(join(dir, 'dist/assets'))).filter((name) => name.endsWith('.woff2'));
         assert.equal(fontFiles.length, 7, 'ui-luma should emit 7 external unicode-range woff2 font assets');
+      }
+      if (pkg === 'console-kit') {
+        assert.doesNotMatch(css, /\.euler\\:inline-flex\s*\{/, 'console-kit/styles.css should deduplicate utilities already emitted by ui-nova');
       }
     }
   });

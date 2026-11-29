@@ -1,11 +1,10 @@
-/* Build only console-kit's own utilities; Nova styles are imported automatically by its component entry points. */
-@layer theme, base, components, utilities;
+/* Build only console-kit's own utilities; Nova styles and ui-core base reset are imported automatically by entry points. */
+@layer properties, theme, base, components, utilities;
 @layer components.euler.base, components.euler.utilities, components.euler.overrides;
 @import "tailwindcss/theme.css" layer(theme.euler) prefix(euler);
 @import "tailwindcss/utilities.css" layer(components.euler.utilities) prefix(euler) source(none);
 @import "shadcn/tailwind.css";
 @import "../../../ui-core/src/styles/tailwind.css";
-@import "../../../ui-core/src/styles/base.css";
 @source "../layout";
 @source "../components";
 @source "../table";
