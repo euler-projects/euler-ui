@@ -74,9 +74,9 @@ export async function buildPackage(pkg, { gate = false, watch = false, prepack =
   const deduplicateAgainst = pkg === 'console-kit'
     ? [await readFile(join(root, 'packages/ui-nova/dist/styles.css'), 'utf8')]
     : [];
-  const styleBanner = pkg === 'console-kit'
-    ? 'import "@euler/ui-core/theme.css";\nimport "@euler/ui-core/base.css";\nimport "@euler/ui-nova/styles.css";\nimport "./styles.css";'
-    : 'import "@euler/ui-core/theme.css";\nimport "@euler/ui-core/base.css";\nimport "./styles.css";';
+  const styleBanner = (stylesPath) => pkg === 'console-kit'
+    ? `import "@euler/ui-core/theme.css";\nimport "@euler/ui-core/base.css";\nimport "@euler/ui-nova/styles.css";\nimport "${stylesPath}";`
+    : `import "@euler/ui-core/theme.css";\nimport "@euler/ui-core/base.css";\nimport "${stylesPath}";`;
   await build({
     root: dir,
     configFile: false,
@@ -113,9 +113,17 @@ export async function buildPackage(pkg, { gate = false, watch = false, prepack =
         external: (id) => externalPackages.some((name) => id === name || id.startsWith(`${name}/`)),
         output: {
           chunkFileNames: 'chunks/[name]-[hash].js',
-          banner: (chunk) => styled && chunk.isEntry && styleNames.has(chunk.name)
-            ? styleBanner
-            : '',
+          banner: (chunk) => {
+            if (!styled) return '';
+            if (chunk.isEntry) {
+              return styleNames.has(chunk.name) ? styleBanner('./styles.css') : '';
+            }
+            // Inject styles on non-i18n/non-utils shared chunks as well: when a subpath entry
+            // becomes a pure re-export facade pointing to dist/chunks/*, bundlers honoring
+            // `sideEffects: ["**/*.css"]` may skip the facade and import the chunk directly.
+            if (chunk.name === 'i18n' || chunk.name === 'utils') return '';
+            return styleBanner('../styles.css');
+          },
         },
       },
     },

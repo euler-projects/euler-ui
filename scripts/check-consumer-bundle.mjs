@@ -44,4 +44,36 @@ assert.equal(cssAssets.length, 1, 'Component CSS should not be tree-shaken away 
 const cssSource = String(cssAssets[0].source);
 assert.equal((cssSource.match(/\.euler\\:inline-flex\b/g) ?? []).length, 1, 'Multiple component imports should not duplicate CSS rules');
 assert.equal((cssSource.match(/tab-size:\s*4/g) ?? []).length, 1, 'Shared base reset should be emitted once');
-console.log(`Root barrel & subpath bundle check passed: ${emittedModules.length} emitted modules, no antd/console-kit/i18next/sidebar, styles emitted once and preserved.`);
+
+// Also verify @euler/console-kit facade & root-barrel CSS retention (prevents facade-skipping bundlers from dropping console-kit/styles.css).
+const kitEntry = join(app, '__euler_kit_probe.js');
+const kitOutputs = await build({
+  root: app,
+  configFile: false,
+  plugins: [{
+    name: 'consumer-kit-bundle-probe',
+    resolveId(id) {
+      if (id === kitEntry) return id;
+    },
+    load(id) {
+      if (id === kitEntry) return 'export { ConsoleShell } from "@euler/console-kit/layout";\nexport { DataTable } from "@euler/console-kit";';
+    },
+  }],
+  build: {
+    write: false,
+    minify: false,
+    lib: { entry: kitEntry, formats: ['es'], fileName: 'kit-probe' },
+    rolldownOptions: {
+      external: (id) => /^(?:react|react-dom|antd|react-router|i18next|react-i18next)(?:\/|$)/.test(id),
+      onwarn(warning, warn) {
+        if (warning.code !== 'MODULE_LEVEL_DIRECTIVE') warn(warning);
+      },
+    },
+  },
+});
+const kitItems = (Array.isArray(kitOutputs) ? kitOutputs : [kitOutputs]).flatMap((output) => output.output);
+const kitCss = kitItems.filter((asset) => asset.type === 'asset' && asset.fileName.endsWith('.css')).map((a) => String(a.source)).join('\n');
+for (const selector of ['euler\\:md\\:rounded-xl', 'euler\\:md\\:m-2', 'euler\\:h-16', 'euler\\:md\\:inline-flex', 'euler\\:data-vertical\\:h-4', 'euler\\:\\!border-r-0']) {
+  assert.ok(kitCss.includes(selector), `console-kit consumer CSS must retain .${selector}`);
+}
+console.log(`Root barrel & subpath bundle check passed: ${emittedModules.length} emitted modules, no antd/console-kit/i18next/sidebar, styles emitted once and preserved (including console-kit layout CSS).`);

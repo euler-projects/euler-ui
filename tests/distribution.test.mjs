@@ -120,6 +120,14 @@ for (const pkg of packageNames) {
       assert.match(baseCss, /@layer components\.euler\.base/);
     }
     if (pkg !== 'ui-core') {
+      const chunksDir = join(dir, 'dist/chunks');
+      if (await stat(chunksDir).then((s) => s.isDirectory(), () => false)) {
+        for (const chunkFile of (await readdir(chunksDir)).filter((f) => f.endsWith('.js'))) {
+          if (chunkFile.startsWith('i18n-') || chunkFile.startsWith('utils-')) continue;
+          const chunkJs = await readFile(join(chunksDir, chunkFile), 'utf8');
+          assert.match(chunkJs, /import ["']\.\.\/styles\.css["']/, `${pkg}/dist/chunks/${chunkFile} must import ../styles.css so facade-skipping bundlers never drop package CSS`);
+        }
+      }
       await assert.rejects(stat(join(dir, 'dist/__styles.js')));
       await assert.rejects(stat(join(dir, 'dist/types/styles')));
       const css = await readFile(join(dir, 'dist/styles.css'), 'utf8');
