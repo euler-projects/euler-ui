@@ -58,3 +58,23 @@
         overscroll-behavior: none;
     }
 }
+
+/*
+ * Prevent iOS Safari auto-zoom on form-control focus.
+ * Safari zooms the viewport (~1.14x) whenever a focused <input> or <textarea>
+ * has a computed font-size below 16px, and often does not restore scale on blur.
+ * Scoped to coarse-pointer touch devices so desktop 14px typography stays
+ * untouched while keeping native pinch-to-zoom accessibility intact.
+ */
+@layer components.euler.overrides {
+    @media (hover: none) and (pointer: coarse) {
+        .ant-input,
+        .ant-input-affix-wrapper > input.ant-input,
+        .ant-input-number-input,
+        .ant-select .ant-select-input,
+        .ant-select-selection-search-input,
+        .ant-picker-input > input {
+            font-size: 16px !important;
+        }
+    }
+}
