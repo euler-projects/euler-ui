@@ -3,8 +3,10 @@ import './i18n';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router';
+import { AntdAppRoute } from '@euler/console-kit/components';
 import { SmokeShell } from './SmokeShell';
 import { DemoPage } from './DemoPage';
+import { DetailLayoutPlaygroundPage } from './DetailLayoutPlaygroundPage';
 
 const router = createBrowserRouter([
   {
@@ -13,6 +15,16 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <DemoPage />, handle: { title: 'nav.demo' } },
       { path: 'demo', element: <DemoPage />, handle: { title: 'nav.demo' } },
+      {
+        element: <AntdAppRoute />,
+        children: [
+          {
+            path: 'detail-layout',
+            element: <DetailLayoutPlaygroundPage />,
+            handle: { title: 'nav.detail_layout' },
+          },
+        ],
+      },
     ],
   },
 ]);

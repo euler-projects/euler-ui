@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Gauge } from 'lucide-react';
+import { Gauge, LayoutTemplate } from 'lucide-react';
 import {
   ConsoleShell,
   type MenuItem,
@@ -19,7 +19,15 @@ const currentUser: CurrentUser = {
 export function SmokeShell(): React.ReactElement {
   const { t, i18n } = useTranslation();
   const menuItems = useMemo<MenuItem[]>(
-    () => [{ key: '/demo', icon: Gauge, label: t('nav.demo'), to: '/demo' }],
+    () => [
+      { key: '/demo', icon: Gauge, label: t('nav.demo'), to: '/demo' },
+      {
+        key: '/detail-layout',
+        icon: LayoutTemplate,
+        label: t('nav.detail_layout'),
+        to: '/detail-layout',
+      },
+    ],
     [t, i18n.language],
   );
   return (
