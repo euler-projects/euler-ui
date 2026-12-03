@@ -91,7 +91,7 @@ export function FilterPanel({
   const [form] = Form.useForm();
 
   const gridRef = useRef<HTMLDivElement | null>(null);
-  const [gridWidth, setGridWidth] = useState<number>(0);
+  const [canSpanTwo, setCanSpanTwo] = useState<boolean>(true);
 
   // One shared label width for the whole page: widest label measured,
   // capped at LABEL_MAX_WIDTH.
@@ -112,21 +112,23 @@ export function FilterPanel({
     [labelKey],
   );
   const cellWidth = labelWidth + CONTROL_MIN_WIDTH;
+  const twoColThreshold = cellWidth * 2 + GAP_X;
 
   useEffect(() => {
     const node = gridRef.current;
     if (!node || typeof ResizeObserver === 'undefined') return;
     let rafId: number | null = null;
-    const syncWidth = () => {
-      const next = Math.floor(node.getBoundingClientRect().width);
-      setGridWidth((prev) => (prev === next ? prev : next));
+    const syncSpan = () => {
+      const width = Math.floor(node.getBoundingClientRect().width);
+      const next = width === 0 || width >= twoColThreshold;
+      setCanSpanTwo((prev) => (prev === next ? prev : next));
     };
-    syncWidth();
+    syncSpan();
     const observer = new ResizeObserver(() => {
       if (rafId !== null) return;
       rafId = requestAnimationFrame(() => {
         rafId = null;
-        syncWidth();
+        syncSpan();
       });
     });
     observer.observe(node);
@@ -134,10 +136,7 @@ export function FilterPanel({
       if (rafId !== null) cancelAnimationFrame(rafId);
       observer.disconnect();
     };
-  }, []);
-
-  const canSpanTwo =
-    gridWidth === 0 || gridWidth >= cellWidth * 2 + GAP_X;
+  }, [twoColThreshold]);
 
   const geometry = useMemo(
     () => ({ labelWidth, canSpanTwo }),
