@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Gauge, LayoutTemplate } from 'lucide-react';
+import { Gauge, LayoutTemplate, Table2 } from 'lucide-react';
 import {
   ConsoleShell,
   type MenuItem,
@@ -26,6 +26,12 @@ export function SmokeShell(): React.ReactElement {
         icon: LayoutTemplate,
         label: t('nav.detail_layout'),
         to: '/detail-layout',
+      },
+      {
+        key: '/data-table',
+        icon: Table2,
+        label: t('nav.data_table'),
+        to: '/data-table',
       },
     ],
     [t, i18n.language],

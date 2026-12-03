@@ -1,5 +1,5 @@
-import type { ReactElement, ReactNode } from 'react';
-import { useMemo, useState } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
+import { cloneElement, useMemo, useState } from 'react';
 import {
   Button,
   Checkbox,
@@ -78,6 +78,65 @@ export interface DataTableProps<T extends object>
    * (e.g. a header with an embedded control), keyed by column key.
    */
   columnLabels?: Record<string, string>;
+}
+
+export interface ToolbarFieldProps {
+  /** Inline field label; never wraps vertically onto multiple lines. */
+  label: ReactNode;
+  /** Preferred control width on wide screens (px). Defaults to 200. */
+  width?: number;
+  /** Minimum control width before shrinking further on ultra-narrow viewports (px). Defaults to 120. */
+  minWidth?: number;
+  /** Single form control (Select / Input / DatePicker...) rendered beside the label. */
+  children: ReactElement<{ style?: CSSProperties }>;
+}
+
+/**
+ * Atomic inline label + control wrapper for `DataTable`'s `leading` toolbar
+ * slot. Keeps the label single-line (`whiteSpace: nowrap`) and prevents
+ * fixed-width inputs/selects from overflowing narrow viewports.
+ */
+export function ToolbarField({
+  label,
+  width = 200,
+  minWidth = 120,
+  children,
+}: ToolbarFieldProps): ReactElement {
+  return (
+    <div
+      data-toolbar-field=""
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 8,
+        maxWidth: '100%',
+        minWidth: 0,
+        flex: '0 1 auto',
+      }}
+    >
+      <span
+        style={{
+          fontWeight: 500,
+          whiteSpace: 'nowrap',
+          flexShrink: 0,
+        }}
+      >
+        {label}
+      </span>
+      <div
+        style={{
+          width,
+          maxWidth: '100%',
+          minWidth: `min(${minWidth}px, 100%)`,
+          flex: '1 1 auto',
+        }}
+      >
+        {cloneElement(children, {
+          style: { width: '100%', ...children.props.style },
+        })}
+      </div>
+    </div>
+  );
 }
 
 /**
@@ -248,11 +307,14 @@ export function DataTable<T extends object>({
   return (
     <>
       <div
+        data-table-toolbar=""
         style={{
           marginBottom: 12,
           display: 'flex',
+          flexWrap: 'wrap',
           alignItems: 'center',
           gap: 8,
+          minWidth: 0,
         }}
       >
         {leading}
@@ -262,7 +324,10 @@ export function DataTable<T extends object>({
             <Arrow />
           </Button>
         )}
-        <div style={{ marginLeft: 'auto', flex: 'none' }}>
+        <div
+          data-table-controls=""
+          style={{ marginLeft: 'auto', flex: 'none' }}
+        >
           <ControlBar
             onRefresh={onRefresh}
             appliedFilter={appliedFilter}

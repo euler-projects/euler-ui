@@ -1,7 +1,8 @@
 {
   "nav": {
     "demo": "Demo",
-    "detail_layout": "DetailLayout Lab"
+    "detail_layout": "DetailLayout Lab",
+    "data_table": "DataTable Lab"
   },
   "header": {
     "logout_error": "Logout failed."
@@ -73,5 +74,37 @@
     "custom_title_label": "Title",
     "remove": "Remove",
     "add_action": "Add Action"
+  },
+  "table_demo": {
+    "controls_title": "Responsive DataTable Toolbar Simulator",
+    "col_region": "Region",
+    "col_start": "Start Date",
+    "col_price": "Price",
+    "col_status": "Status",
+    "view_by_window": "By Schedule",
+    "view_by_region": "By Region",
+    "label_window": "Price Window",
+    "label_region": "Region",
+    "label_keyword": "Code",
+    "label_locale": "Locale",
+    "label_status": "Status",
+    "label_notes": "Description",
+    "all_options": "All",
+    "opt_window_1": "Until Oct 1, 2026 (4)",
+    "opt_window_2": "Oct 1, 2026 - Dec 31, 2026 (175)",
+    "btn_create": "New Item",
+    "btn_import": "Import",
+    "btn_export": "Export CSV",
+    "placeholder_span2": "Span-2 field collapses cleanly to 1 column on narrow screens",
+    "msg_refreshed": "Refreshed {{name}}",
+    "msg_refreshed_filter": "Refreshed {{name}} with {{count}} active filter(s)",
+    "s1_name": "1. Segmented Switcher + Wide ToolbarField (280px)",
+    "s1_hint": "Label stays single-line, Select shrinks gracefully without overflowing, ControlBar stays right-aligned above table",
+    "s2_name": "2. Multiple Inline ToolbarFields (Input + 2 Selects)",
+    "s2_hint": "Toolbar items wrap naturally; ControlBar hugs the bottom-right corner above the table",
+    "s3_name": "3. Multi-Button Toolbar + Collapsible FilterPanel (with span=2)",
+    "s3_hint": "Buttons and Filters toggle wrap naturally; expanded FilterPanel adapts cleanly without horizontal overflow",
+    "s4_name": "4. Simple Single Button + ControlBar",
+    "s4_hint": "Stays on one row across desktop and mobile"
   }
 }

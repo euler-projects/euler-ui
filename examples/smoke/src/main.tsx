@@ -7,6 +7,7 @@ import { AntdAppRoute } from '@euler/console-kit/components';
 import { SmokeShell } from './SmokeShell';
 import { DemoPage } from './DemoPage';
 import { DetailLayoutPlaygroundPage } from './DetailLayoutPlaygroundPage';
+import { DataTablePlaygroundPage } from './DataTablePlaygroundPage';
 
 const router = createBrowserRouter([
   {
@@ -22,6 +23,11 @@ const router = createBrowserRouter([
             path: 'detail-layout',
             element: <DetailLayoutPlaygroundPage />,
             handle: { title: 'nav.detail_layout' },
+          },
+          {
+            path: 'data-table',
+            element: <DataTablePlaygroundPage />,
+            handle: { title: 'nav.data_table' },
           },
         ],
       },

@@ -6,7 +6,10 @@ import {
   cloneElement,
   isValidElement,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
+  useState,
 } from 'react';
 import { Button, Form } from 'antd';
 import { useTranslation } from 'react-i18next';
@@ -51,9 +54,13 @@ function adaptLabelWidth(labels: string[]): number {
   return measureLabelWidth(labels, LABEL_MAX_WIDTH);
 }
 
-/** Label width decided by FilterPanel, consumed by FilterField. */
-const FilterGeometryContext = createContext<{ labelWidth: number }>({
+/** Label width & multi-column capability decided by FilterPanel, consumed by FilterField. */
+const FilterGeometryContext = createContext<{
+  labelWidth: number;
+  canSpanTwo: boolean;
+}>({
   labelWidth: LABEL_MAX_WIDTH,
+  canSpanTwo: true,
 });
 
 export interface FilterPanelProps {
@@ -83,6 +90,9 @@ export function FilterPanel({
   const { t } = useTranslation();
   const [form] = Form.useForm();
 
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const [gridWidth, setGridWidth] = useState<number>(0);
+
   // One shared label width for the whole page: widest label measured,
   // capped at LABEL_MAX_WIDTH.
   const labelKey = useMemo(() => {
@@ -97,31 +107,65 @@ export function FilterPanel({
     });
     return labels.join('\u0000');
   }, [children]);
-  const geometry = useMemo(
-    () => ({ labelWidth: adaptLabelWidth(labelKey.split('\u0000').filter(Boolean)) }),
+  const labelWidth = useMemo(
+    () => adaptLabelWidth(labelKey.split('\u0000').filter(Boolean)),
     [labelKey],
+  );
+  const cellWidth = labelWidth + CONTROL_MIN_WIDTH;
+
+  useEffect(() => {
+    const node = gridRef.current;
+    if (!node || typeof ResizeObserver === 'undefined') return;
+    let rafId: number | null = null;
+    const syncWidth = () => {
+      const next = Math.floor(node.getBoundingClientRect().width);
+      setGridWidth((prev) => (prev === next ? prev : next));
+    };
+    syncWidth();
+    const observer = new ResizeObserver(() => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        syncWidth();
+      });
+    });
+    observer.observe(node);
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, []);
+
+  const canSpanTwo =
+    gridWidth === 0 || gridWidth >= cellWidth * 2 + GAP_X;
+
+  const geometry = useMemo(
+    () => ({ labelWidth, canSpanTwo }),
+    [labelWidth, canSpanTwo],
   );
 
   return (
     <FilterGeometryContext.Provider value={geometry}>
       <div
+        data-filter-panel=""
         style={{
           marginBottom: 12,
           padding: 16,
           background: '#fafafa',
           border: '1px solid #f0f0f0',
           borderRadius: 8,
+          minWidth: 0,
         }}
       >
         <Form form={form} onFinish={(values) => onSearch(values)}>
           <div
+            ref={gridRef}
             style={{
               display: 'grid',
               // Shared column tracks across all rows: auto-fill packs as
-              // many cells as fit, 1fr stretches tracks to the full
-              // panel width, and a short last row keeps the same track
-              // widths as the rows above (no per-row re-distribution).
-              gridTemplateColumns: `repeat(auto-fill, minmax(${geometry.labelWidth + CONTROL_MIN_WIDTH}px, 1fr))`,
+              // many cells as fit, `min(100%, ...)` guarantees narrow
+              // mobile viewports never overflow horizontally.
+              gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${cellWidth}px), 1fr))`,
               gap: `12px ${GAP_X}px`,
               alignItems: 'center',
             }}
@@ -195,18 +239,15 @@ export function FilterField({
   span = 1,
   children,
 }: FilterFieldProps): ReactElement {
-  const { labelWidth } = useContext(FilterGeometryContext);
-  const cellWidth = labelWidth + CONTROL_MIN_WIDTH;
-  // Span-2 fields swallow the second cell's label + the column gap, so
-  // their minimum footprint is exactly two cells wide.
-  const controlMin =
-    span === 2 ? cellWidth * 2 + GAP_X - labelWidth : CONTROL_MIN_WIDTH;
+  const { labelWidth, canSpanTwo } = useContext(FilterGeometryContext);
+  const effectiveSpan = span === 2 && canSpanTwo ? 2 : 1;
   return (
     <div
       style={{
         display: 'flex',
         alignItems: 'center',
-        gridColumn: span === 2 ? 'span 2' : undefined,
+        minWidth: 0,
+        gridColumn: effectiveSpan === 2 ? 'span 2' : undefined,
       }}
     >
       <span
@@ -225,9 +266,9 @@ export function FilterField({
       >
         {label}
       </span>
-      {/* Control area: flex slot that absorbs the row's leftover space;
-          minWidth keeps the 200px guarantee while wrapping. */}
-      <div style={{ flex: 1, minWidth: controlMin }}>
+      {/* Control area: flex slot that fills the grid track cleanly without
+          forcing horizontal overflow on narrow mobile screens. */}
+      <div style={{ flex: 1, minWidth: 0 }}>
         <Form.Item name={name} noStyle>
           {cloneElement(children, {
             style: { width: '100%', ...children.props.style },

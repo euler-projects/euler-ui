@@ -1,7 +1,8 @@
 {
   "nav": {
     "demo": "演示",
-    "detail_layout": "DetailLayout 实验室"
+    "detail_layout": "DetailLayout 实验室",
+    "data_table": "DataTable 实验室"
   },
   "header": {
     "logout_error": "退出失败。"
@@ -73,5 +74,37 @@
     "custom_title_label": "标题",
     "remove": "移除",
     "add_action": "新增按钮"
+  },
+  "table_demo": {
+    "controls_title": "响应式 DataTable 工具栏模拟器",
+    "col_region": "地区",
+    "col_start": "开始日期",
+    "col_price": "价格",
+    "col_status": "状态",
+    "view_by_window": "按周期查看",
+    "view_by_region": "按地区查看",
+    "label_window": "价格周期",
+    "label_region": "地区",
+    "label_keyword": "编码",
+    "label_locale": "语言",
+    "label_status": "状态",
+    "label_notes": "备注说明",
+    "all_options": "全部",
+    "opt_window_1": "截止 2026年10月1日 (4)",
+    "opt_window_2": "2026年10月1日 ~ 2026年12月31日 (175)",
+    "btn_create": "新建条目",
+    "btn_import": "批量导入",
+    "btn_export": "导出 CSV",
+    "placeholder_span2": "跨 2 列字段在窄屏下自动回落为单列不溢屏",
+    "msg_refreshed": "已刷新 {{name}}",
+    "msg_refreshed_filter": "已刷新 {{name}}（含 {{count}} 个筛选条件）",
+    "s1_name": "1. 分段切换 + 宽 ToolbarField（280px）",
+    "s1_hint": "标签单行不竖排、下拉框弹性适配不溢屏，右侧刷新/列设置紧贴表格右上角",
+    "s2_name": "2. 多个行内 ToolbarField（输入框 + 2 个下拉框）",
+    "s2_hint": "工具栏控件自然换行，右侧控制栏贴底右对齐",
+    "s3_name": "3. 多按钮工具栏 + 可展开高级筛选（含 span=2）",
+    "s3_hint": "按钮与「筛选 ⌄」自然换行，展开后的高级筛选区内部自治适配窄屏",
+    "s4_name": "4. 单主按钮 + 右侧控制栏",
+    "s4_hint": "桌面与手机均保持紧凑单行"
   }
 }
