@@ -1,9 +1,9 @@
 {
-  "name": "@euler/ui-nova",
-  "version": "0.0.1",
+  "name": "@euler-ui/nova",
+  "version": "0.0.1-alpha.1",
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Euler design-system primitives in the shadcn base-nova style (admin console; rounded-rect). Button, Sidebar, Breadcrumb, Sheet, DropdownMenu, Card, etc. Built on @euler/ui-core. Prebuilt ESM, declarations and automatically loaded CSS.",
+  "description": "Euler design-system primitives in the shadcn base-nova style (admin console; rounded-rect). Button, Sidebar, Breadcrumb, Sheet, DropdownMenu, Card, etc. Built on @euler-ui/core. Prebuilt ESM, declarations and automatically loaded CSS.",
   "keywords": [
     "euler",
     "design-system",
@@ -125,11 +125,11 @@
     "./styles.css": "./dist/styles.css"
   },
   "publishConfig": {
-    "registry": "https://repo.eulerproject.io/repository/euler-npm-registry/",
-    "access": "restricted"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "dependencies": {
-    "@euler/ui-core": "workspace:~",
+    "@euler-ui/core": "workspace:~",
     "@base-ui/react": "^1.7.0",
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^0.469.0"

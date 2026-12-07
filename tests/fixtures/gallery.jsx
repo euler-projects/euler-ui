@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import { App as AntdApp } from 'antd';
-import { Button } from '@euler/ui-nova/button';
-import { Avatar, AvatarFallback } from '@euler/ui-nova/avatar';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@euler/ui-nova/card';
-import { Field, FieldGroup, FieldLabel, FieldDescription, FieldError } from '@euler/ui-nova/field';
-import { Input } from '@euler/ui-nova/input';
-import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from '@euler/ui-nova/alert-dialog';
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from '@euler/ui-nova/dropdown-menu';
-import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@euler/ui-nova/collapsible';
-import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from '@euler/ui-nova/breadcrumb';
-import { Skeleton } from '@euler/ui-nova/skeleton';
-import { Alert, AlertTitle, AlertDescription } from '@euler/ui-luma/alert';
-import { Input as LumaInput } from '@euler/ui-luma/input';
-import { InputOTP, InputOTPGroup, InputOTPSlot } from '@euler/ui-luma/input-otp';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@euler/ui-luma/select';
-import { DataTable, InfoDescriptions } from '@euler/console-kit/components';
+import { Button } from '@euler-ui/nova/button';
+import { Avatar, AvatarFallback } from '@euler-ui/nova/avatar';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@euler-ui/nova/card';
+import { Field, FieldGroup, FieldLabel, FieldDescription, FieldError } from '@euler-ui/nova/field';
+import { Input } from '@euler-ui/nova/input';
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from '@euler-ui/nova/alert-dialog';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from '@euler-ui/nova/dropdown-menu';
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@euler-ui/nova/collapsible';
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from '@euler-ui/nova/breadcrumb';
+import { Skeleton } from '@euler-ui/nova/skeleton';
+import { Alert, AlertTitle, AlertDescription } from '@euler-ui/luma/alert';
+import { Input as LumaInput } from '@euler-ui/luma/input';
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@euler-ui/luma/input-otp';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from '@euler-ui/luma/select';
+import { DataTable, InfoDescriptions } from '@euler-ui/console-kit/components';
 
 export default function Gallery() {
   const [selected, setSelected] = useState('a');

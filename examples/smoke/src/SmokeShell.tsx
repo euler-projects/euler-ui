@@ -5,7 +5,7 @@ import {
   ConsoleShell,
   type MenuItem,
   type CurrentUser,
-} from '@euler/console-kit/layout';
+} from '@euler-ui/console-kit/layout';
 import { consoleI18n } from './i18n';
 
 const currentUser: CurrentUser = {

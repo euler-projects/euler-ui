@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "@euler-ui/core/utils"
 
 // Upstream shadcn (base-nova) also builds Label on the native element:
 // Base UI 1.x ships no standalone label primitive, so `htmlFor`

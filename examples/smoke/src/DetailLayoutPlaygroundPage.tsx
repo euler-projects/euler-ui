@@ -29,7 +29,7 @@ import {
   DETAIL_HEADER_WIDE_MIN,
   type DetailAction,
   type DetailTitleOverflow,
-} from '@euler/console-kit/components';
+} from '@euler-ui/console-kit/components';
 
 const PRESET_WIDTHS = [
   { label: '288px (SE)', value: 288 },

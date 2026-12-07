@@ -18,7 +18,7 @@ import {
   DataTable,
   FilterField,
   ToolbarField,
-} from '@euler/console-kit/components';
+} from '@euler-ui/console-kit/components';
 
 const PRESET_WIDTHS = [
   { label: '288px (SE)', value: 288 },

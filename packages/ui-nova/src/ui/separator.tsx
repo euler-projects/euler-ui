@@ -1,6 +1,6 @@
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "@euler-ui/core/utils"
 
 function Separator({
   className,

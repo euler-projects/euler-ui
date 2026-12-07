@@ -340,7 +340,6 @@ export function DetailLayout({
   const { modal } = AntdApp.useApp();
   const structuredActions = isDetailActionArray(actions) ? actions : null;
   const legacyActions: ReactNode = structuredActions ? null : (actions as ReactNode);
-  const [overflowMenuOpen, setOverflowMenuOpen] = useState(false);
 
   const headerRef = useRef<HTMLDivElement | null>(null);
   const titleSlotRef = useRef<HTMLDivElement | null>(null);
@@ -517,12 +516,6 @@ export function DetailLayout({
   );
   const resolvedMoreLabel = moreLabel ?? t('common.more');
 
-  useEffect(() => {
-    if (overflowActions.length === 0 && overflowMenuOpen) {
-      setOverflowMenuOpen(false);
-    }
-  }, [overflowActions.length, overflowMenuOpen]);
-
   const overflowMenuItems = useMemo<MenuProps['items']>(() => {
     if (overflowActions.length === 0) return [];
     const safe = overflowActions.filter((a) => !a.danger);
@@ -643,8 +636,6 @@ export function DetailLayout({
               ))}
               {overflowActions.length > 0 && (
                 <Dropdown
-                  open={overflowMenuOpen}
-                  onOpenChange={setOverflowMenuOpen}
                   menu={{
                     items: overflowMenuItems,
                     style: { maxWidth: 'min(360px, calc(100vw - 24px))' },
@@ -652,32 +643,26 @@ export function DetailLayout({
                   trigger={['click']}
                   placement="bottomRight"
                 >
-                  <span style={{ display: 'inline-flex', flexShrink: 0 }}>
-                    <Tooltip
-                      title={overflowMenuOpen ? null : resolvedMoreLabel}
-                    >
-                      <Button
-                        data-detail-overflow-trigger=""
-                        data-overflow-loading={
-                          hasOverflowLoading ? 'true' : 'false'
-                        }
-                        icon={
-                          hasOverflowLoading ? (
-                            <LoadingOutlined spin />
-                          ) : (
-                            <EllipsisOutlined />
-                          )
-                        }
-                        aria-label={resolvedMoreLabel}
-                        style={{
-                          width: DETAIL_MORE_BUTTON_SIZE,
-                          height: DETAIL_MORE_BUTTON_SIZE,
-                          padding: 0,
-                          flexShrink: 0,
-                        }}
-                      />
-                    </Tooltip>
-                  </span>
+                  <Button
+                    data-detail-overflow-trigger=""
+                    data-overflow-loading={
+                      hasOverflowLoading ? 'true' : 'false'
+                    }
+                    icon={
+                      hasOverflowLoading ? (
+                        <LoadingOutlined spin />
+                      ) : (
+                        <EllipsisOutlined />
+                      )
+                    }
+                    aria-label={resolvedMoreLabel}
+                    style={{
+                      width: DETAIL_MORE_BUTTON_SIZE,
+                      height: DETAIL_MORE_BUTTON_SIZE,
+                      padding: 0,
+                      flexShrink: 0,
+                    }}
+                  />
                 </Dropdown>
               )}
             </div>

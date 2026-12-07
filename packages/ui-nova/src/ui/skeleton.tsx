@@ -1,4 +1,4 @@
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "@euler-ui/core/utils"
 
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (

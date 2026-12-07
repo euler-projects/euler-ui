@@ -1,7 +1,7 @@
-# @euler/console-kit
+# @euler-ui/console-kit
 
-Euler admin-console building blocks, layered on [`@euler/ui-nova`](../ui-nova/README.md)
-and [`@euler/ui-core`](../ui-core/README.md):
+Euler admin-console building blocks, layered on [`@euler-ui/nova`](../ui-nova/README.md)
+and [`@euler-ui/core`](../ui-core/README.md):
 
 - **components** — `DataTable`, `FilterPanel`, `DetailLayout`, `InfoDescriptions`,
   `AntdAppRoute` (the antd `<App>` boundary for business routes).
@@ -11,7 +11,7 @@ and [`@euler/ui-core`](../ui-core/README.md):
 - **layout** — `ConsoleShell` (the configurable sidebar + inset-header + breadcrumb
   chrome), `PageTitleContext` and `usePageTitle`.
 - **i18n** — `createConsoleI18n` (locale negotiation, antd locale mapping, and a
-  deep-merge of `@euler/ui-nova` a11y strings + console shell strings + your app bundle),
+  deep-merge of `@euler-ui/nova` a11y strings + console shell strings + your app bundle),
   plus locale-aware `fmtDateTime` / `fmtDate` / `fmtCalendarDate` and column-width
   helpers.
 
@@ -21,12 +21,8 @@ Consuming apps no longer compile library sources.
 
 ## Install
 
-```ini
-@euler:registry=https://repo.eulerproject.io/repository/euler-npm-registry/
-```
-
 ```sh
-npm install @euler/console-kit   # pulls @euler/ui-nova + @euler/ui-core automatically
+npm install @euler-ui/console-kit   # pulls @euler-ui/nova + @euler-ui/core automatically
 ```
 
 Shared peer dependencies: `react`, `react-dom`, `antd`, `i18next`,
@@ -36,12 +32,12 @@ are part of the public API contract and must use a compatible version.
 
 ## Consuming in Apps
 
-Keep your standard React/CSS build pipeline and import components from either the root barrel (`@euler/console-kit`) or feature subpaths (`components`, `layout`, `table`, `i18n`). Styled entry points automatically import `@euler/ui-core/theme.css`, `@euler/ui-core/base.css`, `@euler/ui-nova/styles.css`, and deduplicated console styles. No manual CSS imports, `eulerUI()`, library `@source` scanning, or `optimizeDeps` exclusions are needed. Your app's own Tailwind setup continues to work independently.
+Keep your standard React/CSS build pipeline and import components from either the root barrel (`@euler-ui/console-kit`) or feature subpaths (`components`, `layout`, `table`, `i18n`). Styled entry points automatically import `@euler-ui/core/theme.css`, `@euler-ui/core/base.css`, `@euler-ui/nova/styles.css`, and deduplicated console styles. No manual CSS imports, `eulerUI()`, library `@source` scanning, or `optimizeDeps` exclusions are needed. Your app's own Tailwind setup continues to work independently.
 
 ## i18n bootstrap
 
 ```ts
-import { createConsoleI18n } from '@euler/console-kit/i18n';
+import { createConsoleI18n } from '@euler-ui/console-kit/i18n';
 import en from './locales/en.json';
 import zhHans from './locales/zh-Hans.json';
 
@@ -53,7 +49,7 @@ export const consoleI18n = createConsoleI18n({
 });
 ```
 
-`@euler/ui-nova` a11y strings and the console shell strings (`common.*`, `descriptions.*`,
+`@euler-ui/nova` a11y strings and the console shell strings (`common.*`, `descriptions.*`,
 `breadcrumb.*`, `header.*`, `language.*`) are merged in automatically; the app only
 supplies `nav.*`, business namespaces, and any overrides (e.g. `header.logout_error`).
 
@@ -62,7 +58,7 @@ supplies `nav.*`, business namespaces, and any overrides (e.g. `header.logout_er
 The chrome is configured entirely by props — the app owns the parts that differ:
 
 ```tsx
-import { ConsoleShell, type MenuItem, type CurrentUser } from '@euler/console-kit/layout';
+import { ConsoleShell, type MenuItem, type CurrentUser } from '@euler-ui/console-kit/layout';
 
 <ConsoleShell
   menuItems={menuItems}          // built from t('nav.*'), rebuilt on language change
@@ -85,6 +81,6 @@ Security form + CSRF, JWT + store, ...) through the `logoutDialog` slot.
 richer transport inject their own once at bootstrap:
 
 ```ts
-import { configureTableErrorExtractor } from '@euler/console-kit/table';
+import { configureTableErrorExtractor } from '@euler-ui/console-kit/table';
 configureTableErrorExtractor(extractApiError);  // e.g. an axios-aware extractor
 ```

@@ -12,9 +12,9 @@ import {
     User as UserIcon,
 } from 'lucide-react';
 
-import {cn} from '@euler/ui-core/utils';
+import {cn} from '@euler-ui/core/utils';
 
-import {Avatar, AvatarFallback} from '@euler/ui-nova/avatar';
+import {Avatar, AvatarFallback} from '@euler-ui/nova/avatar';
 import {
     Breadcrumb,
     BreadcrumbItem,
@@ -22,12 +22,12 @@ import {
     BreadcrumbList,
     BreadcrumbPage,
     BreadcrumbSeparator,
-} from '@euler/ui-nova/breadcrumb';
+} from '@euler-ui/nova/breadcrumb';
 import {
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
-} from '@euler/ui-nova/collapsible';
+} from '@euler-ui/nova/collapsible';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -38,9 +38,9 @@ import {
     DropdownMenuRadioItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@euler/ui-nova/dropdown-menu';
-import {Separator} from '@euler/ui-nova/separator';
-import {Skeleton} from '@euler/ui-nova/skeleton';
+} from '@euler-ui/nova/dropdown-menu';
+import {Separator} from '@euler-ui/nova/separator';
+import {Skeleton} from '@euler-ui/nova/skeleton';
 import {
     Sidebar,
     SidebarContent,
@@ -58,8 +58,8 @@ import {
     SidebarProvider,
     SidebarTrigger,
     useSidebar,
-} from '@euler/ui-nova/sidebar';
-import {TooltipProvider} from '@euler/ui-nova/tooltip';
+} from '@euler-ui/nova/sidebar';
+import {TooltipProvider} from '@euler-ui/nova/tooltip';
 
 import type {ConsoleI18n} from '../i18n';
 import {PageTitleContext} from './pageTitle';

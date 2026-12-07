@@ -37,9 +37,10 @@ for (const pkg of names) {
   const info = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'));
   const result = spawnSync('pnpm', ['--dir', dir, 'pack'], { stdio: 'inherit' });
   if (result.status !== 0) process.exit(result.status ?? 1);
-  const packed = join(dir, `euler-${pkg}-${info.version}.tgz`);
+  const tarballPrefix = info.name.replace(/^@/, '').replace('/', '-');
+  const packed = join(dir, `${tarballPrefix}-${info.version}.tgz`);
   const sha256 = createHash('sha256').update(await readFile(packed)).digest('hex');
-  const archive = join(archiveDir, `euler-${pkg}-${info.version}-${sha256.slice(0, 12)}.tgz`);
+  const archive = join(archiveDir, `${tarballPrefix}-${info.version}-${sha256.slice(0, 12)}.tgz`);
   await copyFile(packed, archive);
   await rm(packed, { force: true });
   manifest.dependencies[info.name] = `file:${archive}`;
@@ -59,8 +60,8 @@ const install = spawnSync(
   { cwd: target, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CI: 'true' } },
 );
 if (install.status !== 0) process.exit(install.status ?? 1);
-for (const pkg of names) {
-  const installed = await realpath(join(target, 'node_modules/@euler', pkg));
+for (const pkgName of Object.keys(candidates)) {
+  const installed = await realpath(join(target, 'node_modules', ...pkgName.split('/')));
   if (!installed.startsWith(target + '/')) throw new Error(`Installed package linked back to repo source: ${installed}`);
   const info = JSON.parse(await readFile(join(installed, 'package.json'), 'utf8'));
   console.log(`Installed packed artifact: ${info.name}@${info.version}`);

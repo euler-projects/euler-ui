@@ -1,9 +1,9 @@
 {
-  "name": "@euler/console-kit",
-  "version": "0.0.1",
+  "name": "@euler-ui/console-kit",
+  "version": "0.0.1-alpha.1",
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Euler admin console kit: DataTable, table layout toolkit, ConsoleShell, and the i18n factory. Built on @euler/ui-nova + @euler/ui-core. Prebuilt ESM, declarations and automatically loaded CSS.",
+  "description": "Euler admin console kit: DataTable, table layout toolkit, ConsoleShell, and the i18n factory. Built on @euler-ui/nova + @euler-ui/core. Prebuilt ESM, declarations and automatically loaded CSS.",
   "keywords": [
     "euler",
     "admin",
@@ -66,12 +66,12 @@
     "./styles.css": "./dist/styles.css"
   },
   "publishConfig": {
-    "registry": "https://repo.eulerproject.io/repository/euler-npm-registry/",
-    "access": "restricted"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "dependencies": {
-    "@euler/ui-core": "workspace:~",
-    "@euler/ui-nova": "workspace:~",
+    "@euler-ui/core": "workspace:~",
+    "@euler-ui/nova": "workspace:~",
     "@ant-design/icons": "^6.2.5",
     "lucide-react": "^0.469.0"
   },

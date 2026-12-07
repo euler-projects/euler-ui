@@ -3,7 +3,7 @@ import './i18n';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router';
-import { AntdAppRoute } from '@euler/console-kit/components';
+import { AntdAppRoute } from '@euler-ui/console-kit/components';
 import { SmokeShell } from './SmokeShell';
 import { DemoPage } from './DemoPage';
 import { DetailLayoutPlaygroundPage } from './DetailLayoutPlaygroundPage';

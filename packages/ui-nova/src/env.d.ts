@@ -1,4 +1,4 @@
-// Ambient declarations for source-distributed @euler/ui.
+// Ambient declarations for @euler-ui/nova.
 //
 // CSS side-effect imports (e.g. `import './theme.css'`) are resolved by the
 // consuming app's bundler (Vite), not by tsc. Declare the module so type

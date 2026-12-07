@@ -14,8 +14,8 @@ const outputs = await build({
       if (id === entry || id === reexportEntry) return id;
     },
     load(id) {
-      if (id === reexportEntry) return 'export { Button } from "@euler/ui-nova";';
-      if (id === entry) return `export { Button } from ${JSON.stringify(reexportEntry)};\nexport { Input } from "@euler/ui-nova/input";`;
+      if (id === reexportEntry) return 'export { Button } from "@euler-ui/nova";';
+      if (id === entry) return `export { Button } from ${JSON.stringify(reexportEntry)};\nexport { Input } from "@euler-ui/nova/input";`;
     },
   }],
   build: {
@@ -33,19 +33,19 @@ const outputs = await build({
 const items = (Array.isArray(outputs) ? outputs : [outputs]).flatMap((output) => output.output);
 const chunks = items.filter((item) => item.type === 'chunk');
 const emittedModules = chunks.flatMap((chunk) => Object.keys(chunk.modules));
-assert.equal(emittedModules.some((id) => /node_modules\/(?:antd|@euler\/console-kit|react-i18next|i18next)\//.test(id)), false, 'Button/Input via root barrel should not emit antd, console-kit, or i18next');
-assert.equal(emittedModules.some((id) => id.replace(/\\/g, '/').endsWith('@euler/ui-nova/dist/sidebar.js')), false, 'Button/Input via root barrel should tree-shake unused Sidebar component');
-const styleModules = emittedModules.filter((id) => id.replace(/\\/g, '/').endsWith('@euler/ui-nova/dist/styles.css'));
+assert.equal(emittedModules.some((id) => /node_modules\/(?:antd|@euler-ui\/console-kit|react-i18next|i18next)\//.test(id)), false, 'Button/Input via root barrel should not emit antd, console-kit, or i18next');
+assert.equal(emittedModules.some((id) => id.replace(/\\/g, '/').endsWith('@euler-ui/nova/dist/sidebar.js')), false, 'Button/Input via root barrel should tree-shake unused Sidebar component');
+const styleModules = emittedModules.filter((id) => id.replace(/\\/g, '/').endsWith('@euler-ui/nova/dist/styles.css'));
 assert.equal(styleModules.length, 1, 'Multiple direct, root barrel, and re-exported component imports should share a single styles.css module');
-const baseModules = emittedModules.filter((id) => id.replace(/\\/g, '/').endsWith('@euler/ui-core/dist/base.css'));
-assert.equal(baseModules.length, 1, 'Shared @euler/ui-core/base.css should be loaded once');
+const baseModules = emittedModules.filter((id) => id.replace(/\\/g, '/').endsWith('@euler-ui/core/dist/base.css'));
+assert.equal(baseModules.length, 1, 'Shared @euler-ui/core/base.css should be loaded once');
 const cssAssets = items.filter((asset) => asset.type === 'asset' && asset.fileName.endsWith('.css'));
 assert.equal(cssAssets.length, 1, 'Component CSS should not be tree-shaken away and should be emitted once');
 const cssSource = String(cssAssets[0].source);
 assert.equal((cssSource.match(/\.euler\\:inline-flex\b/g) ?? []).length, 1, 'Multiple component imports should not duplicate CSS rules');
 assert.equal((cssSource.match(/tab-size:\s*4/g) ?? []).length, 1, 'Shared base reset should be emitted once');
 
-// Also verify @euler/console-kit facade & root-barrel CSS retention (prevents facade-skipping bundlers from dropping console-kit/styles.css).
+// Also verify @euler-ui/console-kit facade & root-barrel CSS retention (prevents facade-skipping bundlers from dropping console-kit/styles.css).
 const kitEntry = join(app, '__euler_kit_probe.js');
 const kitOutputs = await build({
   root: app,
@@ -56,7 +56,7 @@ const kitOutputs = await build({
       if (id === kitEntry) return id;
     },
     load(id) {
-      if (id === kitEntry) return 'export { ConsoleShell } from "@euler/console-kit/layout";\nexport { DataTable } from "@euler/console-kit";';
+      if (id === kitEntry) return 'export { ConsoleShell } from "@euler-ui/console-kit/layout";\nexport { DataTable } from "@euler-ui/console-kit";';
     },
   }],
   build: {

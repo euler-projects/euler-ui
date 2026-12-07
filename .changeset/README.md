@@ -10,7 +10,7 @@ code. You can find the full documentation for it
 1. `pnpm changeset` — record a changeset describing what changed and which packages
    to bump (patch / minor / major).
 2. `pnpm version-packages` — consume changesets, bump package versions and generate
-   changelogs. `@euler/console-kit`'s dependency on `@euler/ui` is rewritten from
-   `workspace:*` to the concrete version automatically at publish time.
-3. `pnpm release` — publish to the Nexus registry (`@euler:registry` in `.npmrc`).
-   Requires `EULER_NPM_TOKEN` and the auth line in `.npmrc` to be enabled.
+   changelogs. Internal `workspace:~` dependencies between `@euler-ui/*` packages
+   are rewritten to concrete version ranges automatically at publish time.
+3. `pnpm release` — publish public packages to the npm registry (`https://registry.npmjs.org/`).
+   Requires npm authentication (`npm login` or a Granular Access Token in `~/.npmrc`).

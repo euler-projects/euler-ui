@@ -1,4 +1,4 @@
-// Ambient declarations for source-distributed @euler/console-kit.
+// Ambient declarations for source-distributed @euler-ui/console-kit.
 //
 // ConsoleShell imports './ConsoleLayout.css' and tableLayout imports
 // './tableLayout.css'; those side-effect imports are resolved by the consuming

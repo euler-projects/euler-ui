@@ -56,16 +56,16 @@ importers:
       '@ant-design/icons':
         specifier: ^6.2.5
         version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@euler/console-kit':
+      '@euler-ui/console-kit':
         specifier: workspace:*
         version: link:../../packages/console-kit
-      '@euler/ui-core':
+      '@euler-ui/core':
         specifier: workspace:*
         version: link:../../packages/ui-core
-      '@euler/ui-luma':
+      '@euler-ui/luma':
         specifier: workspace:*
         version: link:../../packages/ui-luma
-      '@euler/ui-nova':
+      '@euler-ui/nova':
         specifier: workspace:*
         version: link:../../packages/ui-nova
       antd:
@@ -120,11 +120,11 @@ importers:
       '@ant-design/icons':
         specifier: ^6.2.5
         version: 6.3.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@euler/ui-core':
-        specifier: workspace:*
+      '@euler-ui/core':
+        specifier: workspace:~
         version: link:../ui-core
-      '@euler/ui-nova':
-        specifier: workspace:*
+      '@euler-ui/nova':
+        specifier: workspace:~
         version: link:../ui-nova
       lucide-react:
         specifier: ^0.469.0
@@ -179,8 +179,8 @@ importers:
       '@base-ui/react':
         specifier: ^1.7.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@euler/ui-core':
-        specifier: workspace:*
+      '@euler-ui/core':
+        specifier: workspace:~
         version: link:../ui-core
       class-variance-authority:
         specifier: ^0.7.1
@@ -210,8 +210,8 @@ importers:
       '@base-ui/react':
         specifier: ^1.7.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@euler/ui-core':
-        specifier: workspace:*
+      '@euler-ui/core':
+        specifier: workspace:~
         version: link:../ui-core
       class-variance-authority:
         specifier: ^0.7.1

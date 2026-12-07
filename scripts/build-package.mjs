@@ -75,8 +75,8 @@ export async function buildPackage(pkg, { gate = false, watch = false, prepack =
     ? [await readFile(join(root, 'packages/ui-nova/dist/styles.css'), 'utf8')]
     : [];
   const styleBanner = (stylesPath) => pkg === 'console-kit'
-    ? `import "@euler/ui-core/theme.css";\nimport "@euler/ui-core/base.css";\nimport "@euler/ui-nova/styles.css";\nimport "${stylesPath}";`
-    : `import "@euler/ui-core/theme.css";\nimport "@euler/ui-core/base.css";\nimport "${stylesPath}";`;
+    ? `import "@euler-ui/core/theme.css";\nimport "@euler-ui/core/base.css";\nimport "@euler-ui/nova/styles.css";\nimport "${stylesPath}";`
+    : `import "@euler-ui/core/theme.css";\nimport "@euler-ui/core/base.css";\nimport "${stylesPath}";`;
   await build({
     root: dir,
     configFile: false,

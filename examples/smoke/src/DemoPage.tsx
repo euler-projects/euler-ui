@@ -1,9 +1,9 @@
 import type { TableColumnsType } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { Button as NovaButton } from '@euler/ui-nova/button';
-import { Button as LumaButton } from '@euler/ui-luma/button';
-import { DataTable } from '@euler/console-kit/components';
-import { CELL_PADDING } from '@euler/console-kit/table';
+import { Button as NovaButton } from '@euler-ui/nova/button';
+import { Button as LumaButton } from '@euler-ui/luma/button';
+import { DataTable } from '@euler-ui/console-kit/components';
+import { CELL_PADDING } from '@euler-ui/console-kit/table';
 
 interface Row {
   id: string;
@@ -20,8 +20,8 @@ const data: Row[] = [
 ];
 
 // Exercises all three packages through the real Vite + Tailwind build:
-// @euler/ui-nova (rounded-rect Button), @euler/ui-luma (capsule Button),
-// @euler/console-kit (DataTable + table toolkit). The two button rows make the
+// @euler-ui/nova (rounded-rect Button), @euler-ui/luma (capsule Button),
+// @euler-ui/console-kit (DataTable + table toolkit). The two button rows make the
 // nova-vs-luma shape difference visible side by side.
 export function DemoPage(): React.ReactElement {
   const { t } = useTranslation();

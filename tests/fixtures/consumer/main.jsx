@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { uiResources } from '@euler/ui-nova/i18n';
-import { Button } from '@euler/ui-nova/button';
-import { Button as LumaButton } from '@euler/ui-luma/button';
-import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@euler/ui-nova/sheet';
-import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@euler/ui-nova/tooltip';
-import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger } from '@euler/ui-nova/sidebar';
+import { uiResources } from '@euler-ui/nova/i18n';
+import { Button } from '@euler-ui/nova/button';
+import { Button as LumaButton } from '@euler-ui/luma/button';
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@euler-ui/nova/sheet';
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@euler-ui/nova/tooltip';
+import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, SidebarTrigger } from '@euler-ui/nova/sidebar';
 
 // Deliberately no library CSS imports; automatic style injection is part of the test contract.
 // Pre-inject consumer `@layer utilities` and unlayered styles before library CSS to verify preloaded utility overrides and `!important` reverse layer precedence.

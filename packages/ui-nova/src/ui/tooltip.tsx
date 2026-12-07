@@ -2,7 +2,7 @@
 
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "@euler-ui/core/utils"
 
 function TooltipProvider({
   delay = 0,

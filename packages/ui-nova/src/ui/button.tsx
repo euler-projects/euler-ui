@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "@euler-ui/core/utils"
 
 const buttonVariants = cva(
   "euler:group/button euler:inline-flex euler:shrink-0 euler:items-center euler:justify-center euler:rounded-lg euler:border euler:border-transparent euler:bg-clip-padding euler:text-sm euler:font-medium euler:whitespace-nowrap euler:transition-all euler:outline-none euler:select-none euler:focus-visible:border-ring euler:focus-visible:ring-3 euler:focus-visible:ring-ring/50 euler:active:not-aria-[haspopup]:translate-y-px euler:disabled:pointer-events-none euler:disabled:opacity-50 euler:aria-invalid:border-destructive euler:aria-invalid:ring-3 euler:aria-invalid:ring-destructive/20 euler:dark:aria-invalid:border-destructive/50 euler:dark:aria-invalid:ring-destructive/40 euler:[&_svg]:pointer-events-none euler:[&_svg]:shrink-0 euler:[&_svg:not([class*='size-'])]:size-4",

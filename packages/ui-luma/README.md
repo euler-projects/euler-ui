@@ -1,11 +1,11 @@
-# @euler/ui-luma
+# @euler-ui/luma
 
 Euler design-system primitives in the shadcn **`base-luma`** style — the
 consumer-facing look (capsule buttons via `rounded-4xl`, `h-9` controls, Inter
 type scale). Alert, Button, Input, InputOTP, Select, Separator.
 
-Shares the style-agnostic core ([`@euler/ui-core`](../ui-core/README.md)) with
-[`@euler/ui-nova`](../ui-nova/README.md) (the admin-console style). An app picks
+Shares the style-agnostic core ([`@euler-ui/core`](../ui-core/README.md)) with
+[`@euler-ui/nova`](../ui-nova/README.md) (the admin-console style). An app picks
 exactly one style package; both draw on the same tokens and utilities.
 
 Internally authored with shadcn; published as compiled ESM, TypeScript
@@ -15,12 +15,8 @@ consumers.
 
 ## Install
 
-```ini
-@euler:registry=https://repo.eulerproject.io/repository/euler-npm-registry/
-```
-
 ```sh
-npm install @euler/ui-luma   # pulls @euler/ui-core automatically
+npm install @euler-ui/luma   # pulls @euler-ui/core automatically
 ```
 
 `react` and `react-dom` are peer dependencies; Base UI, CVA, icons, and OTP
@@ -30,10 +26,10 @@ package.
 ## Usage
 
 ```tsx
-import { Button, Input, InputOTP } from '@euler/ui-luma';
+import { Button, Input, InputOTP } from '@euler-ui/luma';
 // Or import individual subpaths:
-// import { Button } from '@euler/ui-luma/button';
-import { cn } from '@euler/ui-core';
+// import { Button } from '@euler-ui/luma/button';
+import { cn } from '@euler-ui/core';
 ```
 
 ## Styling & Bundling

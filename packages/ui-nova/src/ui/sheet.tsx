@@ -2,7 +2,7 @@ import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { useTranslation } from "react-i18next"
 
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "@euler-ui/core/utils"
 import { Button } from "./button"
 import { XIcon } from "lucide-react"
 

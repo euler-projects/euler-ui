@@ -6,8 +6,8 @@ import enUS from 'antd/es/locale/en_US';
 import zhCN from 'antd/es/locale/zh_CN';
 import type { Locale } from 'antd/es/locale';
 
-import { uiResources } from '@euler/ui-nova/i18n';
-import { createLocaleMatcher, type LocaleMatcher } from '@euler/ui-core/i18n';
+import { uiResources } from '@euler-ui/nova/i18n';
+import { createLocaleMatcher, type LocaleMatcher } from '@euler-ui/core/i18n';
 import shellEn from './en.json';
 import shellZhHans from './zh-Hans.json';
 
@@ -92,7 +92,7 @@ function pickInitial(matcher: LocaleMatcher, storageKey: string): string {
  * Build and initialize the console's i18next instance.
  *
  * Resources are deep-merged per locale in this order (later wins):
- *   1. `@euler/ui-nova` accessibility strings (common.close/more, shell.sidebar_*)
+ *   1. `@euler-ui/nova` accessibility strings (common.close/more, shell.sidebar_*)
  *   2. console-kit shell strings (common.*, descriptions.*, breadcrumb.*, header.*, language.*)
  *   3. the app's own bundle (nav.*, business namespaces, header.logout_error, ...)
  *
@@ -155,5 +155,5 @@ export function createConsoleI18n(config: ConsoleI18nConfig): ConsoleI18n {
   return { i18n, supportedLocales, defaultLocale, setLocale, getAntdLocale };
 }
 
-export { createLocaleMatcher, type LocaleMatcher } from '@euler/ui-core/i18n';
+export { createLocaleMatcher, type LocaleMatcher } from '@euler-ui/core/i18n';
 export * from './datetime';

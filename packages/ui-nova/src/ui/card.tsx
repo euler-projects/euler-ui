@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@euler/ui-core/utils"
+import { cn } from "@euler-ui/core/utils"
 
 function Card({
   className,

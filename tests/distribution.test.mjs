@@ -86,14 +86,14 @@ for (const pkg of packageNames) {
     assert.ok(manifest.exports['.'], `${pkg} should expose a root "." barrel export`);
     assert.ok(manifest.sideEffects.includes('**/*.css'));
     if (pkg === 'ui-nova') {
-      assert.equal(manifest.dependencies['@euler/ui-core'], 'workspace:~');
+      assert.equal(manifest.dependencies['@euler-ui/core'], 'workspace:~');
       assert.equal(manifest.peerDependenciesMeta?.i18next?.optional, true);
       assert.equal(manifest.peerDependenciesMeta?.['react-i18next']?.optional, true);
     } else if (pkg === 'ui-luma') {
-      assert.equal(manifest.dependencies['@euler/ui-core'], 'workspace:~');
+      assert.equal(manifest.dependencies['@euler-ui/core'], 'workspace:~');
     } else if (pkg === 'console-kit') {
-      assert.equal(manifest.dependencies['@euler/ui-core'], 'workspace:~');
-      assert.equal(manifest.dependencies['@euler/ui-nova'], 'workspace:~');
+      assert.equal(manifest.dependencies['@euler-ui/core'], 'workspace:~');
+      assert.equal(manifest.dependencies['@euler-ui/nova'], 'workspace:~');
     }
     for (const [key, value] of Object.entries(manifest.exports)) {
       for (const target of typeof value === 'string' ? [value] : Object.values(value)) {
@@ -107,10 +107,10 @@ for (const pkg of packageNames) {
       assert.doesNotMatch(js, /from\s+["'](?:@\/|[^"']*\/src\/)/);
       if (pkg !== 'ui-core' && name !== 'i18n') {
         assert.match(js, /import ["']\.\/styles\.css["']/);
-        assert.match(js, /import ["']@euler\/ui-core\/theme\.css["']/);
-        assert.match(js, /import ["']@euler\/ui-core\/base\.css["']/);
+        assert.match(js, /import ["']@euler-ui\/core\/theme\.css["']/);
+        assert.match(js, /import ["']@euler-ui\/core\/base\.css["']/);
         if (pkg === 'console-kit') {
-          assert.match(js, /import ["']@euler\/ui-nova\/styles\.css["']/);
+          assert.match(js, /import ["']@euler-ui\/nova\/styles\.css["']/);
         }
       } else if (pkg === 'ui-core') assert.doesNotMatch(js, /import ["'][^"']+\.css["']/);
     }
@@ -137,7 +137,7 @@ for (const pkg of packageNames) {
       assert.equal(css.match(/--tw-[\w-]+/), null, 'should not leave unisolated --tw-* variables');
       assert.doesNotMatch(css, /@keyframes\s+(?!euler-)/);
       assert.doesNotMatch(css, /\.shimmer\s*\{/);
-      assert.doesNotMatch(css, /tab-size:\s*4/, `${pkg}/styles.css should reuse @euler/ui-core/base.css instead of duplicating base reset`);
+      assert.doesNotMatch(css, /tab-size:\s*4/, `${pkg}/styles.css should reuse @euler-ui/core/base.css instead of duplicating base reset`);
       assert.match(css, /components\.euler/);
       if (pkg === 'ui-luma') {
         assert.doesNotMatch(css, /data:font\/woff2;base64,/);
