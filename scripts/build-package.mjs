@@ -1,7 +1,7 @@
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { readFile, writeFile, mkdir, readdir, copyFile, rm, stat } from 'node:fs/promises';
+import { readFile, readdir, rm, stat } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -12,52 +12,31 @@ const require = createRequire(import.meta.url);
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const packageNames = ['ui-core', 'ui-nova', 'ui-luma', 'console-kit'];
-const hostPeers = new Set(['react', 'react-dom', 'i18next', 'react-i18next', 'react-router', 'antd']);
 const fixedEntries = {
   'ui-core': { utils: 'lib/utils.ts', hooks: 'hooks/use-mobile.ts', icons: 'icons/index.ts', i18n: 'i18n/index.ts' },
   'console-kit': { components: 'components/index.ts', table: 'table/index.ts', layout: 'layout/index.ts', i18n: 'i18n/index.ts' },
 };
-const gateComponents = new Set(['button', 'input', 'separator', 'sheet', 'skeleton', 'tooltip', 'sidebar']);
 
-export function runtimeManifest(manifest) {
-  const dependencies = { ...manifest.dependencies };
-  const peerDependencies = {};
-  for (const [name, version] of Object.entries(manifest.peerDependencies ?? {})) {
-    if (name === 'vite') continue;
-    if (hostPeers.has(name)) peerDependencies[name] = version;
-    else dependencies[name] = version;
-  }
-  return {
-    dependencies,
-    peerDependencies,
-    ...(manifest.peerDependenciesMeta ? { peerDependenciesMeta: manifest.peerDependenciesMeta } : {}),
-  };
-}
-
-export async function entriesFor(pkg, gate = false) {
+export async function entriesFor(pkg) {
   if (fixedEntries[pkg]) {
-    return gate ? fixedEntries[pkg] : { index: 'index.ts', ...fixedEntries[pkg] };
+    return { index: 'index.ts', ...fixedEntries[pkg] };
   }
   const dir = join(root, 'packages', pkg, 'src/ui');
-  const entries = gate ? {} : { index: 'index.ts' };
+  const entries = { index: 'index.ts' };
   for (const name of (await readdir(dir)).filter((name) => name.endsWith('.tsx')).sort()) {
-    const key = name.slice(0, -4);
-    if (gate && !(pkg === 'ui-nova' ? gateComponents.has(key) : key === 'button')) continue;
-    entries[key] = `ui/${name}`;
+    entries[name.slice(0, -4)] = `ui/${name}`;
   }
   if (pkg === 'ui-nova') entries.i18n = 'i18n/index.ts';
   return entries;
 }
 
-export async function buildPackage(pkg, { gate = false, watch = false, prepack = false } = {}) {
+export async function buildPackage(pkg, { watch = false, prepack = false } = {}) {
   if (!packageNames.includes(pkg)) throw new Error(`Unknown package: ${pkg}`);
   const dir = join(root, 'packages', pkg);
-  const gateVersion = process.env.EULER_GATE_VERSION ?? '0.0.0-gate.0';
   const manifest = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'));
-  const entries = await entriesFor(pkg, gate);
-  const output = gate ? join(root, '.tmp/gate', pkg) : dir;
-  const dist = join(output, 'dist');
-  if (prepack && !gate && !watch) {
+  const entries = await entriesFor(pkg);
+  const dist = join(dir, 'dist');
+  if (prepack && !watch) {
     const targets = Object.values(manifest.exports).flatMap((v) => (typeof v === 'string' ? [v] : Object.values(v)));
     const checks = await Promise.all(targets.map((t) => stat(join(dir, t)).then((s) => s.isFile(), () => false)));
     if (checks.every(Boolean)) return { entries, dist };
@@ -128,35 +107,11 @@ export async function buildPackage(pkg, { gate = false, watch = false, prepack =
       },
     },
   });
-  if (! watch) {
+  if (!watch) {
     await rm(join(dist, '__styles.js'), { force: true });
     await rm(join(dist, '__styles.js.map'), { force: true });
   }
-  if (gate) {
-    const runtime = runtimeManifest(manifest);
-    for (const [name, version] of Object.entries(runtime.dependencies)) {
-      if (version.startsWith('workspace:')) runtime.dependencies[name] = gateVersion;
-    }
-    const exports = Object.fromEntries(Object.keys(entries).map((name) => [name === 'index' ? '.' : `./${name}`, `./dist/${name}.js`]));
-    if (styled) exports['./styles.css'] = './dist/styles.css';
-    if (pkg === 'ui-core') {
-      exports['./theme.css'] = './dist/theme.css';
-      exports['./base.css'] = './dist/base.css';
-    }
-    await mkdir(output, { recursive: true });
-    await writeFile(join(output, 'package.json'), JSON.stringify({
-      name: manifest.name,
-      version: gateVersion,
-      type: 'module',
-      license: manifest.license,
-      files: ['dist'],
-      exports,
-      sideEffects: ['**/*.css'],
-      ...runtime,
-    }, null, 2) + '\n');
-    await copyFile(join(root, 'LICENSE'), join(output, 'LICENSE'));
-  }
-  if (!gate && !watch) {
+  if (!watch) {
     const result = spawnSync(process.execPath, [require.resolve('typescript/bin/tsc'), '-p', join(dir, 'tsconfig.build.json')], { stdio: 'inherit' });
     if (result.status !== 0) throw new Error(`TypeScript declaration build failed for ${pkg}`);
     await replaceTscAliasPaths({ configFile: join(dir, 'tsconfig.build.json') });
@@ -170,10 +125,9 @@ export async function buildPackage(pkg, { gate = false, watch = false, prepack =
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const gate = process.argv.includes('--gate');
   const prepack = process.argv.includes('--prepack');
   const names = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
-  for (const pkg of names.length ? names : gate ? packageNames.slice(0, 3) : packageNames) {
-    await buildPackage(pkg, { gate, watch: process.argv.includes('--watch'), prepack });
+  for (const pkg of names.length ? names : packageNames) {
+    await buildPackage(pkg, { watch: process.argv.includes('--watch'), prepack });
   }
 }

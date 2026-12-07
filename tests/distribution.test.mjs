@@ -4,6 +4,7 @@ import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { build as viteBuild } from 'vite';
 import { root, packageNames, entriesFor } from '../scripts/build-package.mjs';
 import { isolateCss } from '../scripts/isolate-css.mjs';
 import { cn } from '../packages/ui-core/dist/utils.js';
@@ -151,3 +152,51 @@ for (const pkg of packageNames) {
     }
   });
 }
+
+test('console-kit consumer bundle retains layout and touch anti-zoom CSS under facade skipping', async () => {
+  const app = join(root, 'examples/smoke');
+  const kitEntry = join(app, '__euler_kit_probe.js');
+  const outputs = await viteBuild({
+    root: app,
+    configFile: false,
+    logLevel: 'silent',
+    plugins: [{
+      name: 'console-kit-css-probe',
+      resolveId(id) {
+        if (id === kitEntry) return id;
+      },
+      load(id) {
+        if (id === kitEntry) {
+          return 'export { ConsoleShell } from "@euler-ui/console-kit/layout";\nexport { DataTable } from "@euler-ui/console-kit";';
+        }
+      },
+    }],
+    build: {
+      write: false,
+      minify: false,
+      lib: { entry: kitEntry, formats: ['es'], fileName: 'kit-probe' },
+      rolldownOptions: {
+        external: (id) => /^(?:react|react-dom|antd|react-router|i18next|react-i18next)(?:\/|$)/.test(id),
+        onwarn(warning, warn) {
+          if (warning.code !== 'MODULE_LEVEL_DIRECTIVE') warn(warning);
+        },
+      },
+    },
+  });
+  const items = (Array.isArray(outputs) ? outputs : [outputs]).flatMap((output) => output.output);
+  const css = items
+    .filter((asset) => asset.type === 'asset' && asset.fileName.endsWith('.css'))
+    .map((asset) => String(asset.source))
+    .join('\n');
+  for (const selector of [
+    'euler\\:md\\:rounded-xl',
+    'euler\\:md\\:m-2',
+    'euler\\:h-16',
+    'euler\\:md\\:inline-flex',
+    'euler\\:data-vertical\\:h-4',
+    'euler\\:\\!border-r-0',
+    '.ant-select-input',
+  ]) {
+    assert.ok(css.includes(selector), `console-kit consumer CSS must retain ${selector}`);
+  }
+});

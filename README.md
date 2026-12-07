@@ -75,7 +75,7 @@ pnpm exec shadcn add button --cwd packages/ui-nova --diff
 
 Review diffs and merge carefully to preserve i18n, OTP sizing, and local font customizations — never overwrite blindly. Each preset package owns its own `components.json` and Tailwind entry stylesheet, targeting `src` with the private `euler` utility prefix. If newer upstream components import `cn` or additional primitives, declare those dependencies in the package and verify prefix merging and local customizations inside `euler-ui` rather than pushing them onto consuming apps.
 
-`examples/smoke` consumes the compiled workspace packages. Full release verification (`pnpm verify:release`) additionally packs real tarballs, installs them into isolated directories outside the repo via both `npm` and `pnpm`, and validates Vite and webpack consumers without Tailwind, custom plugins, or manual CSS imports. Browser tests default to Playwright Chromium (or local Google Chrome when available / `EULER_BROWSER_CHANNEL=chrome`).
+`examples/smoke` consumes the compiled workspace packages and serves as both the interactive playground (`/detail-layout`, `/data-table`) and the production build verification gate. For live local testing inside consuming apps without publishing to npm, run `pnpm dev:js` in `euler-ui` and start the consuming Vite app with `EULER_UI_LOCAL=1`.
 
 ## Releasing
 
@@ -84,12 +84,12 @@ Versioning uses [changesets](https://github.com/changesets/changesets); the
 
 ```sh
 pnpm changeset          # record what changed (patch only during 0.0.x development)
-pnpm version-packages   # bump versions + changelogs (workspace:* -> real version)
-pnpm verify:release     # packed tarball, multi-bundler, and browser release gate
-pnpm release            # publish after release gate passes; requires explicit authorization
+pnpm version-packages   # bump versions + changelogs (workspace:~ -> real version)
+pnpm verify             # build, typecheck, unit tests, and smoke build
+pnpm release            # publish to npmjs.org after verify passes
 ```
 
-`pnpm release` runs `pnpm verify:release` first and then `changeset publish`, which uses each package's
+`pnpm release` runs `pnpm verify` first and then `changeset publish`, which uses each package's
 `publishConfig.registry`. If your `~/.npm` cache has root-owned files (from a
 past `sudo npm`), publish may fail with `EPERM mkdtemp`; either fix ownership
 (`sudo chown -R $(id -u):$(id -g) ~/.npm`) or publish with a temp cache
