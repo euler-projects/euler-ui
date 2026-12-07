@@ -1,5 +1,11 @@
 # @euler-ui/console-kit
 
+## 0.0.1-alpha.2
+
+### Patch Changes
+
+- Redesign `DetailLayout` overflow trigger button using monochrome `@euler-ui/nova` outline button with `lucide-react` `Ellipsis` / `Loader2` icon in muted foreground gray, and increase mobile/touch overflow dropdown item height to 44px.
+
 ## 0.0.1
 
 ### Patch Changes

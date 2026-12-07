@@ -13,7 +13,7 @@ dist-ssr/
 # Test coverage
 coverage/
 
-# Env & secrets (never commit tokens; .npmrc uses env-var expansion so it IS tracked)
+# Env & secrets (never commit tokens)
 .env
 .env.local
 *.local

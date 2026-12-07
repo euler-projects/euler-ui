@@ -77,4 +77,21 @@
             font-size: 16px !important;
         }
     }
+
+    /*
+     * Give DetailLayout's overflow dropdown menu touch-friendly row heights
+     * (44px minimum target per Apple HIG) on touch devices and narrow viewports
+     * while keeping desktop menus compact.
+     */
+    @media (hover: none) and (pointer: coarse), (max-width: 767px) {
+        .euler-detail-overflow-menu .ant-dropdown-menu-item {
+            min-height: 44px !important;
+            padding: 10px 14px !important;
+            align-items: center !important;
+        }
+
+        .euler-detail-overflow-menu .ant-dropdown-menu-item-divider {
+            margin: 6px 0 !important;
+        }
+    }
 }

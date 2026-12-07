@@ -196,6 +196,7 @@ test('console-kit consumer bundle retains layout and touch anti-zoom CSS under f
     'euler\\:data-vertical\\:h-4',
     'euler\\:\\!border-r-0',
     '.ant-select-input',
+    '.euler-detail-overflow-menu',
   ]) {
     assert.ok(css.includes(selector), `console-kit consumer CSS must retain ${selector}`);
   }

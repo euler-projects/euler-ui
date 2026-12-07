@@ -1,0 +1,14 @@
+{
+  "mode": "pre",
+  "tag": "alpha",
+  "initialVersions": {
+    "@euler-ui/smoke": "0.0.0",
+    "@euler-ui/console-kit": "0.0.1-alpha.1",
+    "@euler-ui/core": "0.0.1-alpha.1",
+    "@euler-ui/luma": "0.0.1-alpha.1",
+    "@euler-ui/nova": "0.0.1-alpha.1"
+  },
+  "changesets": [
+    "detail-overflow-monochrome"
+  ]
+}

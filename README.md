@@ -75,7 +75,7 @@ pnpm exec shadcn add button --cwd packages/ui-nova --diff
 
 Review diffs and merge carefully to preserve i18n, OTP sizing, and local font customizations — never overwrite blindly. Each preset package owns its own `components.json` and Tailwind entry stylesheet, targeting `src` with the private `euler` utility prefix. If newer upstream components import `cn` or additional primitives, declare those dependencies in the package and verify prefix merging and local customizations inside `euler-ui` rather than pushing them onto consuming apps.
 
-`examples/smoke` consumes the compiled workspace packages and serves as both the interactive playground (`/detail-layout`, `/data-table`) and the production build verification gate. For live local testing inside consuming apps without publishing to npm, run `pnpm dev:js` in `euler-ui` and start the consuming Vite app with `EULER_UI_LOCAL=1`.
+`examples/smoke` consumes the compiled workspace packages and serves as both the interactive playground (`/detail-layout`, `/data-table`) and the production build verification gate. For live local testing inside consuming apps without publishing to npm, run `dev:local` in the consuming Vite app (which automatically starts `euler-ui`'s `dev:js` watcher alongside Vite with `EULER_UI_LOCAL=1`), or run `pnpm dev:js` here and start the consuming app with `EULER_UI_LOCAL=1 EULER_UI_WATCH=0`.
 
 ## Releasing
 
